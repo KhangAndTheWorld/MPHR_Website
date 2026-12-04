@@ -1,0 +1,18 @@
+import { Phone } from 'lucide-react'
+import { contact } from '@/lib/site-data'
+
+export function FloatingCall() {
+  return (
+    <a
+      href={contact.hotlineHref}
+      aria-label={`Gọi hotline ${contact.hotline}`}
+      className="fixed right-5 bottom-5 z-40 flex items-center gap-2 rounded-full bg-brand py-3 pr-5 pl-3 text-sm font-semibold text-brand-foreground shadow-lg transition-transform hover:-translate-y-0.5"
+    >
+      <span className="flex size-8 items-center justify-center rounded-full bg-brand-foreground/20">
+        <Phone className="size-4" aria-hidden="true" />
+      </span>
+      <span className="hidden sm:inline">{contact.hotline}</span>
+      <span className="sm:hidden">Gọi ngay</span>
+    </a>
+  )
+}
