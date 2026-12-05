@@ -1,8 +1,17 @@
 'use client'
 
 import { useState } from 'react'
-import { ChevronDown, Mail, Menu, Phone, X } from 'lucide-react'
-import { contact, navItems, socials } from '@/lib/site-data'
+import Link from 'next/link'
+import { ArrowRight, ChevronDown, Mail, Menu, Phone, X } from 'lucide-react'
+import {
+  aboutMenu,
+  contact,
+  navItems,
+  serviceMenu,
+  socials,
+  type MenuLink,
+} from '@/lib/site-data'
+import { cn } from '@/lib/utils'
 import { Logo } from './logo'
 
 function TopBar() {
@@ -55,8 +64,92 @@ function TopBar() {
   )
 }
 
+function MenuItem({ item }: { item: MenuLink }) {
+  const Icon = item.icon
+  return (
+    <li>
+      <Link
+        href={item.href}
+        className="group/item flex items-start gap-3 rounded-lg p-3 transition-colors hover:bg-secondary focus-visible:bg-secondary"
+      >
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand transition-colors group-hover/item:bg-brand group-hover/item:text-brand-foreground">
+          <Icon className="size-5" aria-hidden="true" />
+        </span>
+        <span className="flex flex-col gap-0.5">
+          <span className="text-sm font-semibold text-popover-foreground">
+            {item.label}
+          </span>
+          <span className="text-xs leading-relaxed text-muted-foreground">
+            {item.summary}
+          </span>
+        </span>
+      </Link>
+    </li>
+  )
+}
+
+function AboutPanel() {
+  return (
+    <div className="w-96 rounded-2xl border border-border bg-popover p-2 shadow-xl">
+      <ul className="flex flex-col">
+        {aboutMenu.map((item) => (
+          <MenuItem key={item.label} item={item} />
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+function ServicesPanel() {
+  return (
+    <div className="w-[42rem] overflow-hidden rounded-2xl border border-border bg-popover shadow-xl">
+      <ul className="grid grid-cols-2 gap-1 p-2">
+        {serviceMenu.map((item) => (
+          <MenuItem key={item.label} item={item} />
+        ))}
+      </ul>
+      <div className="flex items-center justify-between border-t border-border bg-secondary px-5 py-3.5">
+        <p className="text-xs text-muted-foreground">
+          Chưa chắc dịch vụ nào phù hợp?{' '}
+          <a
+            href={contact.hotlineHref}
+            className="font-semibold text-primary hover:text-brand"
+          >
+            Gọi {contact.hotline}
+          </a>
+        </p>
+        <Link
+          href="/#dich-vu"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-brand"
+        >
+          Tất cả dịch vụ
+          <ArrowRight className="size-3.5" aria-hidden="true" />
+        </Link>
+      </div>
+    </div>
+  )
+}
+
+function MobileSubmenu({ items }: { items: MenuLink[] }) {
+  return (
+    <ul className="flex flex-col gap-1 pb-3 pl-3">
+      {items.map((child) => (
+        <li key={child.label}>
+          <Link
+            href={child.href}
+            className="block rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground"
+          >
+            {child.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
+  const [expanded, setExpanded] = useState<string | null>(null)
 
   return (
     <header className="sticky top-0 z-50">
@@ -69,33 +162,29 @@ export function SiteHeader() {
             <ul className="flex items-center gap-1">
               {navItems.map((item) => (
                 <li key={item.label} className="group relative">
-                  <a
+                  <Link
                     href={item.href}
-                    className="flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-foreground transition-colors hover:text-brand"
-                    aria-haspopup={item.children ? 'true' : undefined}
+                    className="flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-foreground transition-colors hover:text-brand group-focus-within:text-brand"
+                    aria-haspopup={item.menu ? 'true' : undefined}
                   >
                     {item.label}
-                    {item.children && (
+                    {item.menu && (
                       <ChevronDown
                         className="size-4 text-muted-foreground transition-transform group-hover:rotate-180 group-focus-within:rotate-180"
                         aria-hidden="true"
                       />
                     )}
-                  </a>
-                  {item.children && (
-                    <div className="invisible absolute top-full left-0 pt-2 opacity-0 transition-all group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                      <ul className="flex w-72 flex-col rounded-xl border border-border bg-popover p-2 shadow-lg">
-                        {item.children.map((child) => (
-                          <li key={child.label}>
-                            <a
-                              href={child.href}
-                              className="block rounded-md px-3 py-2 text-sm text-popover-foreground transition-colors hover:bg-brand-soft hover:text-brand"
-                            >
-                              {child.label}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
+                  </Link>
+                  {item.menu && (
+                    <div
+                      className={cn(
+                        'invisible absolute top-full pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100',
+                        item.menu === 'services'
+                          ? 'left-1/2 -translate-x-1/2'
+                          : 'left-0',
+                      )}
+                    >
+                      {item.menu === 'about' ? <AboutPanel /> : <ServicesPanel />}
                     </div>
                   )}
                 </li>
@@ -127,22 +216,64 @@ export function SiteHeader() {
           <nav
             id="mobile-menu"
             aria-label="Điều hướng di động"
-            className="border-t border-border bg-background lg:hidden"
+            className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-background lg:hidden"
           >
-            <ul className="mx-auto flex max-w-7xl flex-col px-6 py-4">
-              {[...navItems, { label: 'Liên hệ', href: '#lien-he' }].map(
-                (item) => (
-                  <li key={item.label}>
-                    <a
-                      href={item.href}
-                      onClick={() => setOpen(false)}
-                      className="block border-b border-border py-3 text-base font-medium text-foreground"
-                    >
-                      {item.label}
-                    </a>
+            <ul
+              className="mx-auto flex max-w-7xl flex-col px-6 py-4"
+              onClick={(e) => {
+                if ((e.target as HTMLElement).closest('a')) setOpen(false)
+              }}
+            >
+              {navItems.map((item) => {
+                const submenu =
+                  item.menu === 'about'
+                    ? aboutMenu
+                    : item.menu === 'services'
+                      ? serviceMenu
+                      : null
+                const isExpanded = expanded === item.label
+                return (
+                  <li key={item.label} className="border-b border-border">
+                    {submenu ? (
+                      <>
+                        <button
+                          type="button"
+                          aria-expanded={isExpanded}
+                          onClick={() =>
+                            setExpanded(isExpanded ? null : item.label)
+                          }
+                          className="flex w-full items-center justify-between py-3 text-base font-medium text-foreground"
+                        >
+                          {item.label}
+                          <ChevronDown
+                            className={cn(
+                              'size-4 text-muted-foreground transition-transform',
+                              isExpanded && 'rotate-180',
+                            )}
+                            aria-hidden="true"
+                          />
+                        </button>
+                        {isExpanded && <MobileSubmenu items={submenu} />}
+                      </>
+                    ) : (
+                      <Link
+                        href={item.href}
+                        className="block py-3 text-base font-medium text-foreground"
+                      >
+                        {item.label}
+                      </Link>
+                    )}
                   </li>
-                ),
-              )}
+                )
+              })}
+              <li className="border-b border-border">
+                <a
+                  href="#lien-he"
+                  className="block py-3 text-base font-medium text-foreground"
+                >
+                  Liên hệ
+                </a>
+              </li>
               <li className="pt-4">
                 <a
                   href={contact.hotlineHref}

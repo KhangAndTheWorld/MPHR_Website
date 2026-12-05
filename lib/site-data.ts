@@ -1,5 +1,7 @@
 import {
   Award,
+  BadgeCheck,
+  Building2,
   CalendarCheck,
   ClipboardList,
   Handshake,
@@ -38,47 +40,89 @@ export const socials = [
 export type Service = {
   icon: LucideIcon
   title: string
+  summary: string
   description: string
+  href: string
   featured?: boolean
 }
 
 export const services: Service[] = [
   {
-    icon: Users,
-    title: 'Cho thuê lại lao động',
+    icon: Wallet,
+    title: 'Quản lý & chi hộ tiền lương',
+    summary: 'Payroll, bảo hiểm, thuế TNCN trọn gói',
     description:
-      'Cung cấp nhân sự trong nhiều ngành nghề, lĩnh vực với đa dạng trình độ, chịu trách nhiệm quản lý nhân sự về mọi mặt.',
+      'Tính và chi trả lương, quản lý hợp đồng lao động, bảo hiểm và thuế thu nhập cá nhân — nhanh chóng, chính xác, đúng quy định.',
+    href: '/dich-vu/quan-ly-chi-ho-tien-luong',
   },
   {
-    icon: Wallet,
-    title: 'Quản lý nhân sự & quan hệ lao động',
+    icon: Users,
+    title: 'Cho thuê nhân lực',
+    summary: 'Cung ứng nhân sự đa ngành, đa trình độ',
     description:
-      'Tối ưu quản trị hồ sơ, tiền lương và phúc lợi, bảo hiểm, thuế thu nhập cá nhân và quy trình tiếp nhận theo đúng quy định.',
+      'Cung cấp nhân sự trong nhiều ngành nghề, lĩnh vực với đa dạng trình độ, chịu trách nhiệm quản lý nhân sự về mọi mặt.',
+    href: '/#dich-vu',
   },
   {
     icon: UserSearch,
-    title: 'Thuê ngoài quy trình tuyển dụng',
+    title: 'Tuyển dụng nhân sự',
+    summary: 'Thuê ngoài trọn quy trình tuyển dụng',
     description:
       'Đảm nhận toàn bộ quy trình từ lập kế hoạch, sàng lọc đến phỏng vấn, giúp doanh nghiệp tìm đúng nhân tài, tiết kiệm thời gian và chi phí.',
+    href: '/#dich-vu',
   },
   {
     icon: Handshake,
     title: 'Tư vấn giải pháp nhân sự',
+    summary: 'Định biên, chính sách, kế hoạch nhân sự',
     description:
       'Thiết kế kế hoạch tuyển dụng, định biên nhân sự, chuẩn hoá chế độ và chính sách nhân sự phù hợp từng giai đoạn phát triển.',
+    href: '/#dich-vu',
   },
   {
     icon: ClipboardList,
     title: 'Khảo sát & nghiên cứu thị trường',
+    summary: 'Khách hàng, thương hiệu, thị trường lao động',
     description:
       'Khảo sát khách hàng, định vị thương hiệu, thị phần, thị trường lao động và mức độ hài lòng của nhân viên.',
+    href: '/#dich-vu',
   },
   {
     icon: LayoutDashboard,
     title: 'Phần mềm quản trị nhân sự HRM360',
+    summary: 'Nền tảng HRM tuỳ biến, bảo mật cao',
     description:
       'Tuỳ biến cao, tích hợp dễ dàng với hệ thống hiện có. Quản lý dữ liệu nhân sự toàn diện, bảo mật tối ưu và trực quan hoá số liệu.',
+    href: '/#dich-vu',
     featured: true,
+  },
+]
+
+export type MenuLink = {
+  icon: LucideIcon
+  label: string
+  summary: string
+  href: string
+}
+
+export const aboutMenu: MenuLink[] = [
+  {
+    icon: Building2,
+    label: 'Giới thiệu về MPHR',
+    summary: 'Thành viên MP Group, đối tác nhân sự toàn diện',
+    href: '/#gioi-thieu',
+  },
+  {
+    icon: BadgeCheck,
+    label: 'Lý do chọn MPHR',
+    summary: 'Chuyên gia giàu kinh nghiệm, tuân thủ pháp luật',
+    href: '/#vi-sao-chon',
+  },
+  {
+    icon: Handshake,
+    label: 'Khách hàng & đối tác',
+    summary: 'Các doanh nghiệp, tập đoàn tin tưởng đồng hành',
+    href: '/#khach-hang',
   },
 ]
 
@@ -159,22 +203,23 @@ export const articles: Article[] = [
   },
 ]
 
-export const navItems = [
-  {
-    label: 'Giới thiệu',
-    href: '#gioi-thieu',
-    children: [
-      { label: 'Về MPHR', href: '#gioi-thieu' },
-      { label: 'Khách hàng', href: '#khach-hang' },
-      { label: 'MP Group', href: '#gioi-thieu' },
-    ],
-  },
-  {
-    label: 'Dịch vụ',
-    href: '#dich-vu',
-    children: services.map((s) => ({ label: s.title, href: '#dich-vu' })),
-  },
-  { label: 'Tuyển dụng', href: '#tuyen-dung' },
-  { label: 'Blog nhân sự', href: '#tin-tuc' },
-  { label: 'Tin tức', href: '#tin-tuc' },
+export const serviceMenu: MenuLink[] = services.map((s) => ({
+  icon: s.icon,
+  label: s.title,
+  summary: s.summary,
+  href: s.href,
+}))
+
+export type NavItem = {
+  label: string
+  href: string
+  menu?: 'about' | 'services'
+}
+
+export const navItems: NavItem[] = [
+  { label: 'Giới thiệu', href: '/#gioi-thieu', menu: 'about' },
+  { label: 'Dịch vụ', href: '/#dich-vu', menu: 'services' },
+  { label: 'Tuyển dụng', href: '/#tuyen-dung' },
+  { label: 'Blog nhân sự', href: '/#tin-tuc' },
+  { label: 'Tin tức', href: '/#tin-tuc' },
 ]

@@ -3,10 +3,11 @@ import { contact, services, socials } from '@/lib/site-data'
 import { Logo } from './logo'
 
 const aboutLinks = [
-  { label: 'Giới thiệu', href: '#gioi-thieu' },
-  { label: 'Khách hàng', href: '#khach-hang' },
-  { label: 'Tuyển dụng', href: '#tuyen-dung' },
-  { label: 'Blog nhân sự', href: '#tin-tuc' },
+  { label: 'Giới thiệu', href: '/#gioi-thieu' },
+  { label: 'Lý do chọn MPHR', href: '/#vi-sao-chon' },
+  { label: 'Khách hàng', href: '/#khach-hang' },
+  { label: 'Tuyển dụng', href: '/#tuyen-dung' },
+  { label: 'Blog nhân sự', href: '/#tin-tuc' },
   { label: 'Liên hệ', href: '#lien-he' },
 ]
 
@@ -81,7 +82,7 @@ export function SiteFooter() {
         <div className="lg:col-span-3">
           <FooterColumn
             title="Dịch vụ"
-            links={services.map((s) => ({ label: s.title, href: '#dich-vu' }))}
+            links={services.map((s) => ({ label: s.title, href: s.href }))}
           />
         </div>
 
