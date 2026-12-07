@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { cn } from '@/lib/utils'
 
 export function Logo({
@@ -8,8 +9,8 @@ export function Logo({
   inverted?: boolean
 }) {
   return (
-    <a
-      href="#"
+    <Link
+      href="/"
       className={cn('flex items-center gap-3', className)}
       aria-label="MPHR – Trang chủ"
     >
@@ -34,6 +35,6 @@ export function Logo({
         <span>Human</span>
         <span className="text-brand">Resources</span>
       </span>
-    </a>
+    </Link>
   )
 }

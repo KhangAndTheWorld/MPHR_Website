@@ -4,6 +4,7 @@ import { SectionHeading } from './section-heading'
 export function WhyUs() {
   return (
     <section
+      id="vi-sao-chon"
       aria-labelledby="why-title"
       className="bg-primary py-20 text-primary-foreground md:py-28"
     >

@@ -1,12 +1,14 @@
+import Link from 'next/link'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { contact, services, socials } from '@/lib/site-data'
 import { Logo } from './logo'
 
 const aboutLinks = [
-  { label: 'Giới thiệu', href: '#gioi-thieu' },
-  { label: 'Khách hàng', href: '#khach-hang' },
-  { label: 'Tuyển dụng', href: '#tuyen-dung' },
-  { label: 'Blog nhân sự', href: '#tin-tuc' },
+  { label: 'Giới thiệu', href: '/#gioi-thieu' },
+  { label: 'Lý do chọn MPHR', href: '/#vi-sao-chon' },
+  { label: 'Khách hàng', href: '/#khach-hang' },
+  { label: 'Tuyển dụng', href: '/#tuyen-dung' },
+  { label: 'Blog nhân sự', href: '/#tin-tuc' },
   { label: 'Liên hệ', href: '#lien-he' },
 ]
 
@@ -23,12 +25,12 @@ function FooterColumn({
       <ul className="flex flex-col gap-3">
         {links.map((link) => (
           <li key={link.label}>
-            <a
+            <Link
               href={link.href}
               className="text-sm text-primary-foreground/70 transition-colors hover:text-primary-foreground"
             >
               {link.label}
-            </a>
+            </Link>
           </li>
         ))}
       </ul>
@@ -81,7 +83,7 @@ export function SiteFooter() {
         <div className="lg:col-span-3">
           <FooterColumn
             title="Dịch vụ"
-            links={services.map((s) => ({ label: s.title, href: '#dich-vu' }))}
+            links={services.map((s) => ({ label: s.title, href: s.href }))}
           />
         </div>
 

@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { services } from '@/lib/site-data'
 import { cn } from '@/lib/utils'
@@ -23,8 +24,8 @@ export function Services() {
             const Icon = service.icon
             return (
               <li key={service.title}>
-                <a
-                  href="#lien-he"
+                <Link
+                  href={service.href === '/#dich-vu' ? '#lien-he' : service.href}
                   className={cn(
                     'group flex h-full flex-col gap-5 rounded-2xl border p-7 transition-all hover:-translate-y-1 hover:shadow-lg',
                     service.featured
@@ -76,7 +77,7 @@ export function Services() {
                       aria-hidden="true"
                     />
                   </span>
-                </a>
+                </Link>
               </li>
             )
           })}
