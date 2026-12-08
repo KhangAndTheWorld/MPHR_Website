@@ -123,7 +123,7 @@ export function SiteFooter() {
           <p>
             {'© 2021 Công ty Cổ phần Nguồn lực MP (MPHR). All rights reserved.'}
           </p>
-          <p>Designed by Entho.net</p>
+          <p>Designed by @KhangAndTheWorld</p>
         </div>
       </div>
     </footer>
