@@ -45,6 +45,7 @@ import {
 export const contact = {
   hotline: '024 5678 0166',
   hotlineHref: 'tel:02456780166',
+  zaloHref: 'https://zalo.me/0702228565',
   email: 'admin@mphr.com.vn',
   offices: [
     {

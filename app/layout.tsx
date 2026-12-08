@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Be_Vietnam_Pro } from 'next/font/google'
+import { FloatingCall } from '@/components/site/floating-call'
 import { ScrollToTop } from '@/components/site/scroll-to-top'
 import { LanguageProvider } from '@/lib/language-context'
 import './globals.css'
@@ -39,6 +40,7 @@ export default function RootLayout({
         <LanguageProvider>
           <ScrollToTop />
           {children}
+          <FloatingCall />
           {process.env.NODE_ENV === 'production' && <Analytics />}
         </LanguageProvider>
       </body>

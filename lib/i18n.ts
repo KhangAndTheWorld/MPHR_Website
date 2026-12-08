@@ -99,9 +99,11 @@ export const uiText: Record<
     }
     hero: {
       badge: string
-      titleStart: string
-      titleHighlight: string
-      description: string
+      slides: {
+        titleStart: string
+        titleHighlight: string
+        description: string
+      }[]
       primaryCta: string
       secondaryCta: string
       highlights: string[]
@@ -148,8 +150,14 @@ export const uiText: Record<
       emailSubject: string
     }
     floatingCall: {
-      ariaLabelPrefix: string
-      callNow: string
+      buttonLabel: string
+      openAriaLabel: string
+      closeAriaLabel: string
+      backToTopAria: string
+      hotlinePrefix: string
+      hotlineAria: string
+      zaloLabel: string
+      zaloAria: string
     }
     serviceCommon: {
       home: string
@@ -285,10 +293,32 @@ export const uiText: Record<
     },
     hero: {
       badge: 'Giải pháp nhân sự toàn diện cho doanh nghiệp',
-      titleStart: 'Bứt phá nhân sự.',
-      titleHighlight: 'Tập trung vào giá trị cốt lõi.',
-      description:
-        'MPHR đồng hành cùng doanh nghiệp từ tuyển dụng, quản lý đến vận hành nguồn lực — giúp bộ máy linh hoạt hơn, chi phí tối ưu hơn để bạn tập trung phát triển hoạt động kinh doanh chính.',
+      slides: [
+        {
+          titleStart: 'Bứt phá nhân sự.',
+          titleHighlight: 'Tập trung vào giá trị cốt lõi.',
+          description:
+            'MPHR đồng hành cùng doanh nghiệp từ tuyển dụng, quản lý đến vận hành nguồn lực — giúp bộ máy linh hoạt hơn, chi phí tối ưu hơn để bạn tập trung phát triển hoạt động kinh doanh chính.',
+        },
+        {
+          titleStart: 'Giải pháp toàn diện.',
+          titleHighlight: 'Tối ưu chi phí, nâng tầm năng suất.',
+          description:
+            'Chuẩn hóa quy trình vận hành nhân sự giúp doanh nghiệp tiết kiệm thời gian, giảm thiểu rủi ro pháp lý và tăng cường tính chuyên môn hóa cho từng bộ phận trọng yếu.',
+        },
+        {
+          titleStart: 'Tuyển dụng thần tốc.',
+          titleHighlight: 'Kết nối đúng người, đúng thời điểm.',
+          description:
+            'Khai thác mạng lưới ứng viên phủ rộng cùng hệ thống tuyển dụng đa kênh hiện đại, đáp ứng nhanh chóng và kịp thời mọi nhu cầu bổ sung nhân sự chất lượng cao.',
+        },
+        {
+          titleStart: 'Đồng hành tin cậy.',
+          titleHighlight: 'Gắn kết doanh nghiệp và nhân tài.',
+          description:
+            'Kiến tạo cầu nối bền vững giữa doanh nghiệp, người lao động, ứng viên và xã hội — cam kết đồng hành lâu dài vì sự phát triển thịnh vượng chung.',
+        },
+      ],
       primaryCta: 'Nhận tư vấn miễn phí',
       secondaryCta: 'Khám phá dịch vụ',
       highlights: [
@@ -343,8 +373,14 @@ export const uiText: Record<
       emailSubject: 'Yêu cầu tư vấn dịch vụ nhân sự',
     },
     floatingCall: {
-      ariaLabelPrefix: 'Gọi hotline',
-      callNow: 'Gọi ngay',
+      buttonLabel: 'Gọi ngay!',
+      openAriaLabel: 'Mở menu liên hệ nhanh',
+      closeAriaLabel: 'Đóng menu liên hệ nhanh',
+      backToTopAria: 'Lên đầu trang',
+      hotlinePrefix: 'Hotline:',
+      hotlineAria: 'Gọi hotline',
+      zaloLabel: 'Zalo CSKH',
+      zaloAria: 'Chat Zalo CSKH (mở trong tab mới)',
     },
     serviceCommon: {
       home: 'Trang chủ',
@@ -507,10 +543,32 @@ export const uiText: Record<
     },
     hero: {
       badge: 'Comprehensive HR solutions for enterprises',
-      titleStart: 'Elevate Your Workforce.',
-      titleHighlight: 'Focus on Core Value.',
-      description:
-        'MPHR partners with your business from recruitment and HR administration to workforce operations — making your organization more agile and cost-effective so you can focus on core growth.',
+      slides: [
+        {
+          titleStart: 'Elevate Your Workforce.',
+          titleHighlight: 'Focus on Core Value.',
+          description:
+            'MPHR partners with your business from recruitment and HR administration to workforce operations — making your organization more agile and cost-effective so you can focus on core growth.',
+        },
+        {
+          titleStart: 'Comprehensive Solutions.',
+          titleHighlight: 'Optimize Costs, Boost Productivity.',
+          description:
+            'Standardize HR operations to help your enterprise save time, minimize legal risks, and strengthen specialization across every core department.',
+        },
+        {
+          titleStart: 'Rapid Recruitment.',
+          titleHighlight: 'Right Talent, Right Time.',
+          description:
+            'Leverage our extensive candidate network and modern multi-channel recruitment system to swiftly fulfill every demand for high-quality talent.',
+        },
+        {
+          titleStart: 'Trusted Partnership.',
+          titleHighlight: 'Connecting Businesses and Talent.',
+          description:
+            'Building a sustainable bridge between enterprises, employees, candidates, and society — committed to long-term partnership for shared prosperity.',
+        },
+      ],
       primaryCta: 'Get Free Consultation',
       secondaryCta: 'Explore Services',
       highlights: [
@@ -565,8 +623,14 @@ export const uiText: Record<
       emailSubject: 'HR Services Consultation Request',
     },
     floatingCall: {
-      ariaLabelPrefix: 'Call hotline',
-      callNow: 'Call now',
+      buttonLabel: 'Contact now',
+      openAriaLabel: 'Open quick contact menu',
+      closeAriaLabel: 'Close quick contact menu',
+      backToTopAria: 'Back to top',
+      hotlinePrefix: 'Hotline:',
+      hotlineAria: 'Call hotline',
+      zaloLabel: 'Zalo Support',
+      zaloAria: 'Chat on Zalo Support (opens in a new tab)',
     },
     serviceCommon: {
       home: 'Home',

@@ -1,13 +1,136 @@
 'use client'
 
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
 import { uiText } from '@/lib/i18n'
 import { useLanguage } from '@/lib/language-context'
+import { cn } from '@/lib/utils'
+
+const SLIDE_DURATION_MS = 9500
+const EXIT_DURATION_MS = 500
+const TYPEWRITER_DURATION_MS = 1200
+
+const TITLE_SIZE_STEPS = [
+  'text-[36px] leading-[1.15] sm:text-[42px] lg:text-[48px] lg:leading-[1.12]',
+  'text-[32px] leading-[1.15] sm:text-[38px] lg:text-[44px] lg:leading-[1.12]',
+  'text-[28px] leading-[1.15] sm:text-[34px] lg:text-[38px] lg:leading-[1.15]',
+  'text-[24px] leading-[1.18] sm:text-[30px] lg:text-[34px] lg:leading-[1.18]',
+  'text-[22px] leading-[1.2] sm:text-[28px] lg:text-[32px] lg:leading-[1.18]',
+  'text-[20px] leading-[1.2] sm:text-[26px] lg:text-[30px] lg:leading-[1.2]',
+] as const
+
+const TITLE_OVERFLOW_SAFETY_PX = 2
 
 export function Hero() {
   const { lang } = useLanguage()
   const t = uiText[lang].hero
+  const slides = t.slides
+
+  const [slideIndex, setSlideIndex] = useState(0)
+  const [isExiting, setIsExiting] = useState(false)
+  const [typedLength, setTypedLength] = useState(0)
+  const [fitStep, setFitStep] = useState(0)
+
+  const titleBoxRef = useRef<HTMLDivElement>(null)
+  const titleRef = useRef<HTMLHeadingElement>(null)
+
+  const currentSlide = slides[slideIndex % slides.length]
+  const fullDescription = currentSlide.description
+
+  // Reset auto-fit step when slide, language, or title content changes
+  useLayoutEffect(() => {
+    setFitStep(0)
+  }, [slideIndex, lang, currentSlide.titleStart, currentSlide.titleHighlight])
+
+  // Shrink title font-size step-by-step if it overflows the fixed-height frame
+  useLayoutEffect(() => {
+    const box = titleBoxRef.current
+    const heading = titleRef.current
+    if (!box || !heading) return
+
+    if (
+      heading.scrollHeight + TITLE_OVERFLOW_SAFETY_PX > box.clientHeight &&
+      fitStep < TITLE_SIZE_STEPS.length - 1
+    ) {
+      setFitStep((prev) => prev + 1)
+    }
+  }, [
+    fitStep,
+    slideIndex,
+    lang,
+    currentSlide.titleStart,
+    currentSlide.titleHighlight,
+  ])
+
+  // Re-evaluate auto-fit when container width changes across breakpoints
+  useEffect(() => {
+    const box = titleBoxRef.current
+    if (!box || typeof ResizeObserver === 'undefined') return
+
+    let prevWidth = box.clientWidth
+    const observer = new ResizeObserver((entries) => {
+      const nextWidth = entries[0]?.contentRect.width ?? box.clientWidth
+      if (Math.abs(nextWidth - prevWidth) > 1) {
+        prevWidth = nextWidth
+        setFitStep(0)
+      }
+    })
+
+    observer.observe(box)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+
+    setIsExiting(false)
+
+    if (prefersReducedMotion) {
+      setTypedLength(fullDescription.length)
+      const nextTimer = window.setTimeout(() => {
+        setSlideIndex((prev) => (prev + 1) % slides.length)
+      }, SLIDE_DURATION_MS)
+      return () => window.clearTimeout(nextTimer)
+    }
+
+    setTypedLength(0)
+
+    let rafId = 0
+    const startTime = performance.now()
+
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - startTime) / TYPEWRITER_DURATION_MS)
+      const nextLength = Math.floor(progress * fullDescription.length)
+      setTypedLength(nextLength)
+
+      if (progress < 1) {
+        rafId = window.requestAnimationFrame(tick)
+      }
+    }
+
+    rafId = window.requestAnimationFrame(tick)
+
+    const exitTimer = window.setTimeout(() => {
+      setIsExiting(true)
+    }, SLIDE_DURATION_MS - EXIT_DURATION_MS)
+
+    const nextTimer = window.setTimeout(() => {
+      setIsExiting(false)
+      setSlideIndex((prev) => (prev + 1) % slides.length)
+    }, SLIDE_DURATION_MS)
+
+    return () => {
+      window.cancelAnimationFrame(rafId)
+      window.clearTimeout(exitTimer)
+      window.clearTimeout(nextTimer)
+    }
+  }, [slideIndex, lang, fullDescription.length, slides.length])
+
+  const displayedDescription = fullDescription.slice(0, typedLength)
+  const isTyping = typedLength < fullDescription.length
 
   return (
     <section
@@ -15,24 +138,61 @@ export function Hero() {
       className="relative overflow-hidden bg-secondary"
       aria-labelledby="hero-title"
     >
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 md:py-24 lg:grid-cols-12 lg:gap-16">
-        <div className="flex flex-col gap-8 lg:col-span-6">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 md:py-24 lg:grid-cols-12 lg:gap-16 lg:pt-12 lg:pb-16 xl:pt-14 xl:pb-20">
+        <div className="flex flex-col gap-8 lg:col-span-6 lg:gap-5 xl:gap-6">
           <span className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-muted-foreground">
             <span className="size-1.5 rounded-full bg-brand" aria-hidden="true" />
             {t.badge}
           </span>
 
-          <div className="flex flex-col gap-5">
-            <h1
-              id="hero-title"
-              className="text-4xl leading-tight font-bold tracking-tight text-balance text-primary md:text-5xl lg:text-6xl"
+          <div
+            key={`${lang}-${slideIndex}`}
+            className={cn(
+              'flex flex-col gap-5 lg:gap-3.5 will-change-transform',
+              isExiting ? 'animate-hero-slide-out' : 'animate-hero-slide-in',
+            )}
+          >
+            <div
+              ref={titleBoxRef}
+              className="h-[156px] overflow-hidden sm:h-[144px] lg:h-[160px]"
             >
-              {t.titleStart}{' '}
-              <span className="text-brand">{t.titleHighlight}</span>
-            </h1>
-            <p className="max-w-xl text-base leading-relaxed text-pretty text-muted-foreground md:text-lg">
-              {t.description}
-            </p>
+              <h1
+                ref={titleRef}
+                id="hero-title"
+                className={cn(
+                  'font-bold tracking-tight text-balance text-primary',
+                  TITLE_SIZE_STEPS[fitStep],
+                )}
+              >
+                {currentSlide.titleStart}
+                <span className="block text-brand">
+                  {currentSlide.titleHighlight}
+                </span>
+              </h1>
+            </div>
+
+            <div className="h-[144px] overflow-hidden sm:h-[112px] lg:h-[120px]">
+              <p
+                className="grid max-w-xl text-[15px] leading-relaxed text-pretty text-muted-foreground sm:text-base md:text-lg"
+                aria-label={fullDescription}
+              >
+                <span
+                  className="invisible col-start-1 row-start-1 select-none"
+                  aria-hidden="true"
+                >
+                  {fullDescription}
+                </span>
+                <span
+                  className="col-start-1 row-start-1"
+                  aria-hidden="true"
+                >
+                  {displayedDescription}
+                  {isTyping && (
+                    <span className="ml-0.5 inline-block h-[1.05em] w-[2px] translate-y-[0.12em] animate-pulse bg-brand" />
+                  )}
+                </span>
+              </p>
+            </div>
           </div>
 
           <div className="flex flex-col gap-3 sm:flex-row">
@@ -51,7 +211,7 @@ export function Hero() {
             </a>
           </div>
 
-          <ul className="flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:flex-wrap sm:gap-x-6">
+          <ul className="flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:flex-wrap sm:gap-x-6 lg:gap-y-2 lg:pt-4">
             {t.highlights.map((item) => (
               <li
                 key={item}
