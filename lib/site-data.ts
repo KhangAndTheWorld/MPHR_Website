@@ -60,9 +60,15 @@ export const contact = {
 }
 
 export const socials = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com' },
-  { label: 'Facebook', href: 'https://www.facebook.com' },
-  { label: 'YouTube', href: 'https://www.youtube.com' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/mphrvienam/' },
+  {
+    label: 'Facebook',
+    href: 'https://www.facebook.com/profile.php?id=61570820992619',
+  },
+  {
+    label: 'YouTube',
+    href: 'https://www.youtube.com/channel/UCXpnGFZHSN7mkL3G47Idstg',
+  },
 ]
 
 export type Service = {
@@ -305,6 +311,7 @@ export const staffingHero = {
   image: '/images/hero.png',
   imageAlt:
     'Đội ngũ chuyên viên nhân sự MPHR trao đổi kế hoạch cung ứng nguồn nhân lực cho doanh nghiệp',
+  videoUrl: 'https://www.youtube.com/watch?v=jxZpOp0Owfw',
   badgeValue: '80%',
   badgeUnit: 'Deloitte',
   badgeEyebrow: 'Xu hướng toàn cầu',
@@ -521,6 +528,7 @@ export const recruitmentHero = {
   image: '/images/careers.png',
   imageAlt:
     'Chuyên viên tuyển dụng MPHR trao đổi và đón tiếp ứng viên tại văn phòng',
+  videoUrl: 'https://www.youtube.com/watch?v=G3gVymoz2MI',
   badgeValue: '19+ năm',
   badgeUnit: 'BPO',
   badgeEyebrow: 'Tiền thân MP Telecom',
@@ -713,6 +721,7 @@ export const consultingHero = {
   image: '/images/news-planning.png',
   imageAlt:
     'Đội ngũ chuyên gia tư vấn giải pháp nhân sự MPHR xây dựng sơ đồ tổ chức và hoạch định nguồn lực',
+  videoUrl: 'https://www.youtube.com/watch?v=XoDY70PnLZU',
   badgeValue: '24/7',
   badgeUnit: 'Hỗ trợ',
   badgeEyebrow: 'Đồng hành hậu dự án',

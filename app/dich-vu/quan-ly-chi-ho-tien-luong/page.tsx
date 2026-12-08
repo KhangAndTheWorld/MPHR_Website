@@ -10,6 +10,7 @@ import { ContactCta } from '@/components/site/contact-cta'
 import { FloatingCall } from '@/components/site/floating-call'
 import { SiteFooter } from '@/components/site/site-footer'
 import { SiteHeader } from '@/components/site/site-header'
+import { payrollHero } from '@/lib/payroll-data'
 
 export const metadata: Metadata = {
   title: 'Dịch vụ quản lý & chi hộ tiền lương, chính sách nhân sự | MPHR',
@@ -22,7 +23,7 @@ export default function PayrollServicePage() {
     <>
       <SiteHeader />
       <main>
-        <ServiceHero variant="style1" />
+        <ServiceHero {...payrollHero} variant="style1" />
         <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 md:py-24 lg:grid-cols-12">
           <div className="flex flex-col gap-20 lg:col-span-8">
             <PayrollPackages />

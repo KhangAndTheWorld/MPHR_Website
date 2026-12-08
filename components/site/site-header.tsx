@@ -156,7 +156,7 @@ export function SiteHeader() {
       <TopBar />
       <div className="border-b border-border bg-background/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 md:h-20">
-          <Logo />
+          <Logo priority />
 
           <nav aria-label="Điều hướng chính" className="hidden lg:block">
             <ul className="flex items-center gap-1">

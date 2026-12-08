@@ -1,40 +1,37 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
 
 export function Logo({
   className,
   inverted = false,
+  priority = false,
 }: {
   className?: string
   inverted?: boolean
+  priority?: boolean
 }) {
   return (
     <Link
       href="/"
-      className={cn('flex items-center gap-3', className)}
+      className={cn(
+        'inline-flex w-fit shrink-0 items-center',
+        inverted && 'rounded-xl bg-background px-4 py-2.5 shadow-sm',
+        className,
+      )}
       aria-label="MPHR – Trang chủ"
     >
-      <span
-        aria-hidden="true"
+      <Image
+        src="/images/logo_mphr.png"
+        alt="MPHR – MP Human Resources"
+        width={1088}
+        height={346}
+        priority={priority}
         className={cn(
-          'relative flex size-10 items-center justify-center overflow-hidden rounded-lg text-base font-bold tracking-tight',
-          inverted
-            ? 'bg-primary-foreground text-primary'
-            : 'bg-primary text-primary-foreground',
+          'w-auto object-contain',
+          inverted ? 'h-9 sm:h-10 md:h-11' : 'h-9 sm:h-10 md:h-12',
         )}
-      >
-        MP
-        <span className="absolute right-0 bottom-0 h-1.5 w-full bg-brand" />
-      </span>
-      <span
-        className={cn(
-          'flex flex-col text-sm leading-tight font-semibold',
-          inverted ? 'text-primary-foreground' : 'text-primary',
-        )}
-      >
-        <span>Human</span>
-        <span className="text-brand">Resources</span>
-      </span>
+      />
     </Link>
   )
 }

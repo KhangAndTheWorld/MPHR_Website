@@ -21,6 +21,8 @@ export type ServiceHeroProps = {
   assurances?: string[]
   image?: string
   imageAlt?: string
+  videoUrl?: string
+  videoTitle?: string
   badgeValue?: string
   badgeUnit?: string
   badgeEyebrow?: string
@@ -195,6 +197,81 @@ function BadgeChip({
   )
 }
 
+function getYoutubeEmbedUrl(url: string): string | null {
+  try {
+    const parsed = new URL(url)
+    const host = parsed.hostname.replace(/^www\./, '')
+    let videoId: string | null = null
+
+    if (host === 'youtu.be') {
+      videoId = parsed.pathname.slice(1).split('/')[0] || null
+    } else if (host === 'youtube.com' || host === 'm.youtube.com') {
+      if (parsed.pathname === '/watch') {
+        videoId = parsed.searchParams.get('v')
+      } else if (
+        parsed.pathname.startsWith('/embed/') ||
+        parsed.pathname.startsWith('/shorts/')
+      ) {
+        videoId = parsed.pathname.split('/')[2] || null
+      }
+    }
+
+    return videoId ? `https://www.youtube.com/embed/${videoId}?rel=0` : null
+  } catch {
+    return null
+  }
+}
+
+function HeroMedia({
+  image,
+  imageAlt,
+  videoUrl,
+  videoTitle,
+  inverted = false,
+}: {
+  image: string
+  imageAlt: string
+  videoUrl?: string
+  videoTitle: string
+  inverted?: boolean
+}) {
+  const embedUrl = videoUrl ? getYoutubeEmbedUrl(videoUrl) : null
+
+  return (
+    <div className="lg:col-span-5">
+      <div
+        className={cn(
+          'relative overflow-hidden rounded-2xl border',
+          inverted
+            ? 'border-primary-foreground/15'
+            : 'border-border bg-card shadow-sm',
+          embedUrl ? 'aspect-video bg-foreground' : 'aspect-[16/10]',
+        )}
+      >
+        {embedUrl ? (
+          <iframe
+            src={embedUrl}
+            title={videoTitle}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+            className="size-full border-0"
+          />
+        ) : (
+          <Image
+            src={image}
+            alt={imageAlt}
+            fill
+            priority
+            sizes="(min-width: 1024px) 42vw, 100vw"
+            className="object-cover"
+          />
+        )}
+      </div>
+    </div>
+  )
+}
+
 export function ServiceHero({
   variant = 'style1',
   breadcrumbLabel = 'Quản lý & chi hộ tiền lương',
@@ -204,11 +281,15 @@ export function ServiceHero({
   assurances = defaultAssurances,
   image = '/images/service-payroll.png',
   imageAlt = 'Chuyên viên tiền lương MPHR rà soát bảng lương trên màn hình máy tính',
+  videoUrl,
+  videoTitle,
   badgeValue = '10',
   badgeUnit = 'Ngày',
   badgeEyebrow = 'Chu kỳ hằng tháng',
   badgeTitle = 'Lương chi trả đúng hạn',
 }: ServiceHeroProps) {
+  const mediaTitle = videoTitle ?? title
+
   if (variant === 'style2') {
     return (
       <section aria-labelledby="service-title" className="border-b border-border">
@@ -227,18 +308,13 @@ export function ServiceHero({
                 <HeroActions inverted />
               </div>
 
-              <div className="lg:col-span-5">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-primary-foreground/15">
-                  <Image
-                    src={image}
-                    alt={imageAlt}
-                    fill
-                    priority
-                    sizes="(min-width: 1024px) 42vw, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-              </div>
+              <HeroMedia
+                image={image}
+                imageAlt={imageAlt}
+                videoUrl={videoUrl}
+                videoTitle={mediaTitle}
+                inverted
+              />
             </div>
           </div>
         </div>
@@ -290,18 +366,12 @@ export function ServiceHero({
             <HeroActions />
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
-              <Image
-                src={image}
-                alt={imageAlt}
-                fill
-                priority
-                sizes="(min-width: 1024px) 42vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
+          <HeroMedia
+            image={image}
+            imageAlt={imageAlt}
+            videoUrl={videoUrl}
+            videoTitle={mediaTitle}
+          />
         </div>
 
         <div className="grid items-center gap-5 rounded-2xl border border-border bg-background p-4 md:p-5 lg:grid-cols-12">

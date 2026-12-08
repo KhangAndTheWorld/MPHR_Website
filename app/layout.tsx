@@ -16,21 +16,9 @@ export const metadata: Metadata = {
     'Công ty Cổ phần Nguồn lực MP (MPHR): cho thuê lại lao động, quản lý nhân sự, thuê ngoài tuyển dụng, tư vấn giải pháp nhân sự và phần mềm HRM360.',
   generator: 'v0.app',
   icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
+    icon: [{ url: '/images/logo_small.png', type: 'image/png' }],
+    shortcut: '/images/logo_small.png',
+    apple: '/images/logo_small.png',
   },
 }
 

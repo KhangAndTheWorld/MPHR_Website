@@ -16,6 +16,10 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 
+export const payrollHero = {
+  videoUrl: 'https://www.youtube.com/watch?v=BKpFORBzUFA',
+}
+
 export const payrollToc = [
   { id: 'goi-dich-vu', label: 'Các gói dịch vụ Payroll' },
   { id: 'gia-tri', label: 'Khách hàng nhận được gì?' },
