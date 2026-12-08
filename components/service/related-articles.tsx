@@ -1,9 +1,16 @@
+'use client'
+
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
-import { relatedArticles } from '@/lib/payroll-data'
+import { uiText, usePayrollData } from '@/lib/i18n'
+import { useLanguage } from '@/lib/language-context'
 import { ContentHeading } from './content-heading'
 
 export function RelatedArticles() {
+  const { relatedArticles } = usePayrollData()
+  const { lang } = useLanguage()
+  const t = uiText[lang].payrollSections
+
   return (
     <section
       id="bai-viet"
@@ -12,8 +19,8 @@ export function RelatedArticles() {
     >
       <ContentHeading
         id="related-title"
-        eyebrow="Kiến thức tiền lương"
-        title="Bài viết nên đọc"
+        eyebrow={t.articlesEyebrow}
+        title={t.articlesTitle}
       />
       <ul className="flex flex-col divide-y divide-border rounded-2xl border border-border">
         {relatedArticles.map((title) => (

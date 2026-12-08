@@ -1,10 +1,17 @@
+'use client'
+
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { services } from '@/lib/site-data'
+import { uiText, useSiteData } from '@/lib/i18n'
+import { useLanguage } from '@/lib/language-context'
 import { cn } from '@/lib/utils'
 import { SectionHeading } from './section-heading'
 
 export function Services() {
+  const { services } = useSiteData()
+  const { lang } = useLanguage()
+  const t = uiText[lang].servicesSection
+
   return (
     <section
       id="dich-vu"
@@ -14,16 +21,16 @@ export function Services() {
       <div className="mx-auto flex max-w-7xl flex-col gap-12 px-6">
         <SectionHeading
           id="services-title"
-          eyebrow="Dịch vụ"
-          title="Giải pháp nhân sự cho mọi giai đoạn tăng trưởng"
-          description="Từ cung ứng lao động, vận hành tiền lương đến công nghệ quản trị — MPHR cung cấp hệ sinh thái dịch vụ giúp doanh nghiệp vận hành bộ máy gọn nhẹ và hiệu quả."
+          eyebrow={t.eyebrow}
+          title={t.title}
+          description={t.description}
         />
 
         <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => {
             const Icon = service.icon
             return (
-              <li key={service.title}>
+              <li key={service.href + service.title}>
                 <Link
                   href={service.href === '/#dich-vu' ? '#lien-he' : service.href}
                   className={cn(
@@ -46,7 +53,7 @@ export function Services() {
                     </span>
                     {service.featured && (
                       <span className="rounded-full border border-primary-foreground/30 px-2.5 py-1 text-xs font-medium">
-                        Sản phẩm
+                        {t.productBadge}
                       </span>
                     )}
                   </div>
@@ -71,7 +78,7 @@ export function Services() {
                       service.featured ? 'text-primary-foreground' : 'text-primary',
                     )}
                   >
-                    {service.featured ? 'Dùng thử miễn phí' : 'Tìm hiểu thêm'}
+                    {service.featured ? t.tryFree : t.learnMore}
                     <ArrowRight
                       className="size-4 transition-transform group-hover:translate-x-1"
                       aria-hidden="true"

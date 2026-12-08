@@ -202,6 +202,36 @@ export const clients = [
   'Chợ Tốt',
 ]
 
+export type PartnerLogo = {
+  name: string
+  src: string
+}
+
+export const partnerLogosTop: PartnerLogo[] = [
+  { name: 'Vinbigdata', src: '/images/partner_logos/logo-vinbigdata.png' },
+  { name: 'VietinBank', src: '/images/partner_logos/Logo-VietinBank-CTG-Te.png' },
+  {
+    name: 'Mercedes-Benz',
+    src: '/images/partner_logos/Mercedes-Benz_Logo_2010.svg.png',
+  },
+  { name: 'Kärcher', src: '/images/partner_logos/Karcher-Logo.png' },
+  { name: 'EVN', src: '/images/partner_logos/evn.png' },
+  { name: 'Chợ Tốt', src: '/images/partner_logos/chotot.png' },
+  { name: 'TPBank', src: '/images/partner_logos/TPBank.png' },
+  { name: 'Ford', src: '/images/partner_logos/ford.png' },
+]
+
+export const partnerLogosBottom: PartnerLogo[] = [
+  { name: 'Toyota', src: '/images/partner_logos/toyota.png' },
+  { name: 'Daikin', src: '/images/partner_logos/Daikin.png' },
+  { name: 'Acecook', src: '/images/partner_logos/Logo-AceCook-VN.png' },
+  { name: 'Woori Bank', src: '/images/partner_logos/wooribank.png' },
+  { name: 'Be', src: '/images/partner_logos/be.png' },
+  { name: 'FSI', src: '/images/partner_logos/FSI.png' },
+  { name: 'JACCS', src: '/images/partner_logos/jaccs.png' },
+  { name: 'EVNICT', src: '/images/partner_logos/EVN (1).png' },
+]
+
 export type Article = {
   category: string
   title: string

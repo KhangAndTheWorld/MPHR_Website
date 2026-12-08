@@ -15,6 +15,7 @@ import {
   staffingHero,
   staffingToc,
 } from '@/lib/site-data'
+import { staffingCommitmentEn } from '@/lib/site-data-en'
 
 export const metadata: Metadata = {
   title: 'Dịch vụ cho thuê nhân lực đa ngành, trọn gói | MPHR',
@@ -27,14 +28,14 @@ export default function StaffingServicePage() {
     <>
       <SiteHeader />
       <main>
-        <ServiceHero {...staffingHero} variant="style2" />
+        <ServiceHero {...staffingHero} serviceKey="staffing" variant="style2" />
         <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 md:py-24 lg:grid-cols-12">
           <div className="flex flex-col gap-20 lg:col-span-8">
             <StaffingOverview />
             <StaffingPackages />
             <StaffingAdvantages />
             <StaffingRoles />
-            <ServiceCommitment {...staffingCommitment} />
+            <ServiceCommitment {...staffingCommitment} en={staffingCommitmentEn} />
           </div>
           <div className="lg:col-span-4">
             <ServiceSidebar

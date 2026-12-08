@@ -1,7 +1,14 @@
-import { payrollBenefits } from '@/lib/payroll-data'
+'use client'
+
+import { uiText, usePayrollData } from '@/lib/i18n'
+import { useLanguage } from '@/lib/language-context'
 import { ContentHeading } from './content-heading'
 
 export function PayrollBenefits() {
+  const { payrollBenefits } = usePayrollData()
+  const { lang } = useLanguage()
+  const t = uiText[lang].payrollSections
+
   return (
     <section
       id="gia-tri"
@@ -10,9 +17,9 @@ export function PayrollBenefits() {
     >
       <ContentHeading
         id="benefits-title"
-        eyebrow="Giá trị mang lại"
-        title="Khách hàng sẽ nhận được gì?"
-        description="Với đội ngũ chuyên gia giàu kinh nghiệm, MPHR cam kết xử lý công việc tiền lương luôn đảm bảo thời hạn, tuân thủ pháp luật và minh bạch rõ ràng."
+        eyebrow={t.benefitsEyebrow}
+        title={t.benefitsTitle}
+        description={t.benefitsDescription}
       />
 
       <ul className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 xl:grid-cols-3">

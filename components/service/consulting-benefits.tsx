@@ -1,7 +1,14 @@
-import { consultingBenefits } from '@/lib/site-data'
+'use client'
+
+import { uiText, useSiteData } from '@/lib/i18n'
+import { useLanguage } from '@/lib/language-context'
 import { ContentHeading } from './content-heading'
 
 export function ConsultingBenefits() {
+  const { consultingBenefits } = useSiteData()
+  const { lang } = useLanguage()
+  const t = uiText[lang].consultingSections
+
   return (
     <section
       id="loi-ich"
@@ -10,9 +17,9 @@ export function ConsultingBenefits() {
     >
       <ContentHeading
         id="consulting-benefits-title"
-        eyebrow="Giá trị mang lại"
-        title="Lợi ích của tư vấn giải pháp nhân sự dành cho doanh nghiệp"
-        description="Chuẩn hoá hệ thống nhân sự từ gốc giúp doanh nghiệp nâng cao năng suất, cải thiện đãi ngộ và tối ưu nguồn lực vận hành."
+        eyebrow={t.benefitsEyebrow}
+        title={t.benefitsTitle}
+        description={t.benefitsDescription}
       />
 
       <ul className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">

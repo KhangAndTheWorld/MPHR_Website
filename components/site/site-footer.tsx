@@ -1,16 +1,10 @@
+'use client'
+
 import Link from 'next/link'
 import { Mail, MapPin, Phone } from 'lucide-react'
-import { contact, services, socials } from '@/lib/site-data'
+import { uiText, useSiteData } from '@/lib/i18n'
+import { useLanguage } from '@/lib/language-context'
 import { Logo } from './logo'
-
-const aboutLinks = [
-  { label: 'Giới thiệu', href: '/#gioi-thieu' },
-  { label: 'Lý do chọn MPHR', href: '/#vi-sao-chon' },
-  { label: 'Khách hàng', href: '/#khach-hang' },
-  { label: 'Tuyển dụng', href: '/#tuyen-dung' },
-  { label: 'Blog nhân sự', href: '/#tin-tuc' },
-  { label: 'Liên hệ', href: '#lien-he' },
-]
 
 function FooterColumn({
   title,
@@ -39,14 +33,16 @@ function FooterColumn({
 }
 
 export function SiteFooter() {
+  const { contact, services, socials } = useSiteData()
+  const { lang } = useLanguage()
+  const t = uiText[lang].footer
+
   return (
     <footer className="bg-foreground text-primary-foreground">
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-2 lg:grid-cols-12">
         <div className="flex flex-col gap-6 lg:col-span-5">
           <Logo inverted />
-          <p className="text-sm font-semibold">
-            Công ty Cổ phần Nguồn lực MP (MPHR)
-          </p>
+          <p className="text-sm font-semibold">{t.companyName}</p>
           <ul className="flex flex-col gap-4 text-sm text-primary-foreground/70">
             {contact.offices.map((office) => (
               <li key={office.label} className="flex gap-3">
@@ -82,18 +78,18 @@ export function SiteFooter() {
 
         <div className="lg:col-span-3">
           <FooterColumn
-            title="Dịch vụ"
+            title={t.servicesTitle}
             links={services.map((s) => ({ label: s.title, href: s.href }))}
           />
         </div>
 
         <div className="lg:col-span-2">
-          <FooterColumn title="Về chúng tôi" links={aboutLinks} />
+          <FooterColumn title={t.aboutTitle} links={t.aboutLinks} />
         </div>
 
         <div className="flex flex-col gap-5 lg:col-span-2">
           <h3 className="text-sm font-semibold tracking-wide uppercase">
-            Kết nối
+            {t.connectTitle}
           </h3>
           <ul className="flex flex-col gap-3">
             {socials.map((s) => (
@@ -110,7 +106,7 @@ export function SiteFooter() {
             ))}
           </ul>
           <p className="pt-2 text-sm text-primary-foreground/70">
-            Thành viên của{' '}
+            {t.memberOf}{' '}
             <span className="font-semibold text-primary-foreground">
               MP Group
             </span>

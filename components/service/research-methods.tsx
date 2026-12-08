@@ -1,8 +1,15 @@
-import { researchMethods } from '@/lib/site-data'
+'use client'
+
+import { uiText, useSiteData } from '@/lib/i18n'
+import { useLanguage } from '@/lib/language-context'
 import { cn } from '@/lib/utils'
 import { ContentHeading } from './content-heading'
 
 export function ResearchMethods() {
+  const { researchMethods } = useSiteData()
+  const { lang } = useLanguage()
+  const t = uiText[lang].researchSections
+
   return (
     <section
       id="phuong-thuc"
@@ -11,9 +18,9 @@ export function ResearchMethods() {
     >
       <ContentHeading
         id="research-methods-title"
-        eyebrow="Phương pháp triển khai"
-        title="Phương thức khảo sát & nghiên cứu thị trường của MPHR"
-        description="Kết hợp linh hoạt năm phương thức thu thập dữ liệu truyền thống và công nghệ số để bảo đảm độ phủ mẫu, tốc độ và tính xác thực cao nhất."
+        eyebrow={t.methodsEyebrow}
+        title={t.methodsTitle}
+        description={t.methodsDescription}
       />
 
       <div className="rounded-2xl bg-primary p-6 text-primary-foreground md:p-8">

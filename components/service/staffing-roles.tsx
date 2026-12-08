@@ -1,8 +1,15 @@
+'use client'
+
 import { Check } from 'lucide-react'
-import { staffingRoles } from '@/lib/site-data'
+import { uiText, useSiteData } from '@/lib/i18n'
+import { useLanguage } from '@/lib/language-context'
 import { ContentHeading } from './content-heading'
 
 export function StaffingRoles() {
+  const { staffingRoles } = useSiteData()
+  const { lang } = useLanguage()
+  const t = uiText[lang].staffingSections
+
   return (
     <section
       id="vi-tri-cung-ung"
@@ -11,9 +18,9 @@ export function StaffingRoles() {
     >
       <ContentHeading
         id="roles-title"
-        eyebrow="Năng lực cung ứng"
-        title="Một số vị trí MPHR đang cung ứng nguồn nhân lực"
-        description="Nguồn nhân sự được tuyển chọn kỹ lưỡng về nghiệp vụ, kỹ năng mềm và tác phong chuyên nghiệp trước khi bàn giao."
+        eyebrow={t.rolesEyebrow}
+        title={t.rolesTitle}
+        description={t.rolesDescription}
       />
 
       <ul className="grid gap-4 sm:grid-cols-2">

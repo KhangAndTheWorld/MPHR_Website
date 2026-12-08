@@ -16,6 +16,10 @@ import {
   consultingSteps,
   consultingToc,
 } from '@/lib/site-data'
+import {
+  consultingCommitmentEn,
+  consultingStepsEn,
+} from '@/lib/site-data-en'
 
 export const metadata: Metadata = {
   title: 'Dịch vụ tư vấn giải pháp nhân sự chuyên nghiệp | MPHR',
@@ -28,7 +32,7 @@ export default function ConsultingServicePage() {
     <>
       <SiteHeader />
       <main>
-        <ServiceHero {...consultingHero} variant="style2" />
+        <ServiceHero {...consultingHero} serviceKey="consulting" variant="style2" />
         <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 md:py-24 lg:grid-cols-12">
           <div className="flex flex-col gap-20 lg:col-span-8">
             <ConsultingReasons />
@@ -41,8 +45,15 @@ export default function ConsultingServicePage() {
               title="Quy trình cung cấp dịch vụ tư vấn giải pháp nhân sự của MPHR"
               description="Sáu bước minh bạch từ khảo sát thực tế, báo giá, triển khai nghiệm thu theo giai đoạn đến hỗ trợ sau hợp đồng."
               steps={consultingSteps}
+              en={{
+                eyebrow: 'Delivery Process',
+                title: 'MPHR HR Solutions Consulting Process',
+                description:
+                  'Six transparent steps from on-site diagnostics and quotation to milestone acceptance and post-contract advisory.',
+                steps: consultingStepsEn,
+              }}
             />
-            <ServiceCommitment {...consultingCommitment} />
+            <ServiceCommitment {...consultingCommitment} en={consultingCommitmentEn} />
           </div>
           <div className="lg:col-span-4">
             <ServiceSidebar

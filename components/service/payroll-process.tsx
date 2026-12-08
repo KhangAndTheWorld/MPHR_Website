@@ -1,15 +1,22 @@
-import { monthlyCycle, payrollSteps } from '@/lib/payroll-data'
+'use client'
+
+import { uiText, usePayrollData } from '@/lib/i18n'
+import { useLanguage } from '@/lib/language-context'
 import { cn } from '@/lib/utils'
 import { ContentHeading } from './content-heading'
 
 const cycleDays = Array.from({ length: 10 }, (_, i) => i + 1)
 
-function formatRange(start: number, end: number) {
+function formatRange(start: number, end: number, prefix: string) {
   const pad = (n: number) => String(n).padStart(2, '0')
-  return `Ngày ${pad(start)}–${pad(end)}`
+  return `${prefix} ${pad(start)}–${pad(end)}`
 }
 
 function MonthlyCycle() {
+  const { monthlyCycle } = usePayrollData()
+  const { lang } = useLanguage()
+  const t = uiText[lang].payrollSections
+
   const activeDay = (day: number) =>
     monthlyCycle.findIndex((m) => day >= m.start && day <= m.end)
 
@@ -17,16 +24,16 @@ function MonthlyCycle() {
     <div className="flex flex-col gap-6 rounded-2xl bg-primary p-6 text-primary-foreground md:p-8">
       <div className="flex flex-col gap-1">
         <span className="text-xs font-semibold tracking-wide text-brand uppercase">
-          Vận hành hằng tháng
+          {t.cycleTitle}
         </span>
         <h3 className="text-xl font-semibold text-balance">
-          Chu kỳ 10 ngày đầu tháng, lương về đúng hạn
+          {t.cycleSubtitle}
         </h3>
       </div>
 
       <ol
         className="grid grid-cols-10 gap-1"
-        aria-label="Lịch vận hành 10 ngày đầu tháng"
+        aria-label={t.cycleTitle}
       >
         {cycleDays.map((day) => {
           const phase = activeDay(day)
@@ -42,7 +49,7 @@ function MonthlyCycle() {
                     : 'bg-primary-foreground text-primary',
               )}
             >
-              <span className="sr-only">Ngày </span>
+              <span className="sr-only">{t.dayPrefix} </span>
               {String(day).padStart(2, '0')}
             </li>
           )
@@ -63,7 +70,7 @@ function MonthlyCycle() {
                   : 'text-primary-foreground/70',
               )}
             >
-              {formatRange(milestone.start, milestone.end)}
+              {formatRange(milestone.start, milestone.end, t.dayPrefix)}
             </span>
             <span className="font-semibold">{milestone.title}</span>
             <p className="text-sm leading-relaxed text-primary-foreground/75">
@@ -77,6 +84,10 @@ function MonthlyCycle() {
 }
 
 export function PayrollProcess() {
+  const { payrollSteps } = usePayrollData()
+  const { lang } = useLanguage()
+  const t = uiText[lang].payrollSections
+
   return (
     <section
       id="quy-trinh"
@@ -85,9 +96,9 @@ export function PayrollProcess() {
     >
       <ContentHeading
         id="process-title"
-        eyebrow="Quy trình"
-        title="Quy trình uỷ thác trả lương & chính sách nhân sự"
-        description="Sáu bước rõ ràng từ lần trao đổi đầu tiên đến khi vận hành ổn định hằng tháng."
+        eyebrow={t.processEyebrow}
+        title={t.processTitle}
+        description={t.processDescription}
       />
 
       <ol className="flex flex-col">
@@ -108,7 +119,9 @@ export function PayrollProcess() {
               >
                 <div className="flex flex-col gap-1">
                   <h3 className="font-semibold text-primary">
-                    <span className="sr-only">Bước {index + 1}: </span>
+                    <span className="sr-only">
+                      {lang === 'en' ? `Step ${index + 1}: ` : `Bước ${index + 1}: `}
+                    </span>
                     {step.title}
                   </h3>
                   <p className="text-sm leading-relaxed text-muted-foreground">

@@ -1,7 +1,14 @@
-import { staffingAdvantages } from '@/lib/site-data'
+'use client'
+
+import { uiText, useSiteData } from '@/lib/i18n'
+import { useLanguage } from '@/lib/language-context'
 import { ContentHeading } from './content-heading'
 
 export function StaffingAdvantages() {
+  const { staffingAdvantages } = useSiteData()
+  const { lang } = useLanguage()
+  const t = uiText[lang].staffingSections
+
   return (
     <section
       id="loi-the"
@@ -10,9 +17,9 @@ export function StaffingAdvantages() {
     >
       <ContentHeading
         id="advantages-title"
-        eyebrow="Lợi thế của MPHR"
-        title="Giá trị khác biệt khi đồng hành cùng MPHR"
-        description="Sở hữu mạng lưới quan hệ rộng lớn cùng đội ngũ chuyên gia nhân sự giàu kinh nghiệm, MPHR giúp doanh nghiệp tối ưu chi phí và kiểm soát rủi ro pháp lý toàn diện."
+        eyebrow={t.advantagesEyebrow}
+        title={t.advantagesTitle}
+        description={t.advantagesDescription}
       />
 
       <ul className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 xl:grid-cols-3">

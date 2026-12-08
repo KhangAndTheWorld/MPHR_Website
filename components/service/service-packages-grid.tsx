@@ -1,4 +1,8 @@
+'use client'
+
 import { Check, Plus } from 'lucide-react'
+import { useSiteData } from '@/lib/i18n'
+import { useLanguage } from '@/lib/language-context'
 import type { StaffingPackage } from '@/lib/site-data'
 import { ContentHeading } from './content-heading'
 
@@ -8,10 +12,20 @@ export type ServicePackagesGridProps = {
   eyebrow: string
   title: string
   description: string
-  packages: StaffingPackage[]
+  datasetKey?: 'research'
+  packages?: StaffingPackage[]
   customTitle: string
   customDescription: string
   customCtaLabel?: string
+  en?: {
+    eyebrow: string
+    title: string
+    description: string
+    packages?: StaffingPackage[]
+    customTitle: string
+    customDescription: string
+    customCtaLabel?: string
+  }
 }
 
 export function ServicePackagesGrid({
@@ -20,22 +34,48 @@ export function ServicePackagesGrid({
   eyebrow,
   title,
   description,
+  datasetKey,
   packages,
   customTitle,
   customDescription,
   customCtaLabel = 'Trao đổi nhu cầu',
+  en,
 }: ServicePackagesGridProps) {
+  const { lang } = useLanguage()
+  const { researchPackages } = useSiteData()
+  const resolvedPackages =
+    datasetKey === 'research'
+      ? researchPackages
+      : (lang === 'en' && en?.packages ? en.packages : packages) ?? []
+
+  const copy =
+    lang === 'en' && en
+      ? {
+          ...en,
+          packages: resolvedPackages,
+          customCtaLabel: en.customCtaLabel ?? 'Discuss Your Needs',
+        }
+      : {
+          eyebrow,
+          title,
+          description,
+          packages: resolvedPackages,
+          customTitle,
+          customDescription,
+          customCtaLabel,
+        }
+
   return (
     <section id={id} aria-labelledby={titleId} className="flex flex-col gap-8">
       <ContentHeading
         id={titleId}
-        eyebrow={eyebrow}
-        title={title}
-        description={description}
+        eyebrow={copy.eyebrow}
+        title={copy.title}
+        description={copy.description}
       />
 
       <ul className="grid gap-4 sm:grid-cols-2">
-        {packages.map((pkg) => {
+        {copy.packages.map((pkg) => {
           const Icon = pkg.icon
           return (
             <li
@@ -78,9 +118,9 @@ export function ServicePackagesGrid({
             <Plus className="size-5" aria-hidden="true" />
           </span>
           <div className="flex flex-col gap-1">
-            <h3 className="font-semibold text-primary">{customTitle}</h3>
+            <h3 className="font-semibold text-primary">{copy.customTitle}</h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              {customDescription}
+              {copy.customDescription}
             </p>
           </div>
         </div>
@@ -88,7 +128,7 @@ export function ServicePackagesGrid({
           href="#lien-he"
           className="shrink-0 rounded-lg bg-primary px-5 py-3 text-center text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
         >
-          {customCtaLabel}
+          {copy.customCtaLabel}
         </a>
       </div>
     </section>

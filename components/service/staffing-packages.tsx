@@ -1,8 +1,15 @@
+'use client'
+
 import { Check, Plus } from 'lucide-react'
-import { staffingPackages } from '@/lib/site-data'
+import { uiText, useSiteData } from '@/lib/i18n'
+import { useLanguage } from '@/lib/language-context'
 import { ContentHeading } from './content-heading'
 
 export function StaffingPackages() {
+  const { staffingPackages } = useSiteData()
+  const { lang } = useLanguage()
+  const t = uiText[lang].staffingSections
+
   return (
     <section
       id="loai-hinh-dich-vu"
@@ -11,9 +18,9 @@ export function StaffingPackages() {
     >
       <ContentHeading
         id="staffing-packages-title"
-        eyebrow="Loại hình cung ứng"
-        title="Các dịch vụ cho thuê nhân lực tại MPHR"
-        description="Bốn gói dịch vụ trọng tâm đáp ứng từ nhu cầu lao động thời vụ ngắn ngày đến nhân sự quản lý, điều hành cấp cao."
+        eyebrow={t.packagesEyebrow}
+        title={t.packagesTitle}
+        description={t.packagesDescription}
       />
 
       <ul className="grid gap-4 sm:grid-cols-2">
@@ -60,12 +67,9 @@ export function StaffingPackages() {
             <Plus className="size-5" aria-hidden="true" />
           </span>
           <div className="flex flex-col gap-1">
-            <h3 className="font-semibold text-primary">
-              Phương án nhân sự thiết kế riêng
-            </h3>
+            <h3 className="font-semibold text-primary">{t.customTitle}</h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Không bị giới hạn bởi khuôn mẫu cố định — MPHR xây dựng phương án
-              cung ứng riêng theo tiến độ và ngân sách từng dự án.
+              {t.customDescription}
             </p>
           </div>
         </div>
@@ -73,7 +77,7 @@ export function StaffingPackages() {
           href="#lien-he"
           className="shrink-0 rounded-lg bg-primary px-5 py-3 text-center text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
         >
-          Trao đổi nhu cầu
+          {t.customCta}
         </a>
       </div>
     </section>

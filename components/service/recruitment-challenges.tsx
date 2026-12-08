@@ -1,8 +1,15 @@
+'use client'
+
 import { AlertCircle } from 'lucide-react'
-import { recruitmentChallenges, recruitmentOverviewNote } from '@/lib/site-data'
+import { uiText, useSiteData } from '@/lib/i18n'
+import { useLanguage } from '@/lib/language-context'
 import { ContentHeading } from './content-heading'
 
 export function RecruitmentChallenges() {
+  const { recruitmentChallenges, recruitmentOverviewNote } = useSiteData()
+  const { lang } = useLanguage()
+  const t = uiText[lang].recruitmentSections
+
   return (
     <section
       id="thach-thuc"
@@ -11,9 +18,9 @@ export function RecruitmentChallenges() {
     >
       <ContentHeading
         id="challenges-title"
-        eyebrow="Thách thức doanh nghiệp"
-        title="Những khó khăn thường gặp khi tự tuyển dụng nhân sự"
-        description="Thị trường lao động sôi động nhưng không ít doanh nghiệp vẫn gặp nút thắt trong việc cân đối giữa chất lượng ứng viên, ngân sách và tiến độ tuyển dụng."
+        eyebrow={t.challengesEyebrow}
+        title={t.challengesTitle}
+        description={t.challengesDescription}
       />
 
       <ul className="grid gap-3 sm:grid-cols-2">
@@ -32,7 +39,9 @@ export function RecruitmentChallenges() {
                 <AlertCircle className="size-3.5" aria-hidden="true" />
               </span>
               <span className="text-sm leading-relaxed text-card-foreground">
-                <span className="sr-only">Khó khăn {index + 1}: </span>
+                <span className="sr-only">
+                  {lang === 'en' ? `Challenge ${index + 1}: ` : `Khó khăn ${index + 1}: `}
+                </span>
                 {item}
               </span>
             </li>

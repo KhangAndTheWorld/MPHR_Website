@@ -1,7 +1,17 @@
+'use client'
+
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, Check, ChevronRight, Phone } from 'lucide-react'
+import { uiText } from '@/lib/i18n'
+import { useLanguage } from '@/lib/language-context'
 import { contact } from '@/lib/site-data'
+import {
+  consultingHeroEn,
+  recruitmentHeroEn,
+  researchHeroEn,
+  staffingHeroEn,
+} from '@/lib/site-data-en'
 import { cn } from '@/lib/utils'
 
 const defaultAssurances = [
@@ -10,9 +20,22 @@ const defaultAssurances = [
   'Tuân thủ pháp luật lao động',
 ]
 
+const defaultAssurancesEn = [
+  'Response within 24 hours',
+  'HR data confidentiality',
+  'Full labor law compliance',
+]
+
 export type ServiceHeroVariant = 'style1' | 'style2'
+export type ServiceKey =
+  | 'payroll'
+  | 'staffing'
+  | 'recruitment'
+  | 'consulting'
+  | 'research'
 
 export type ServiceHeroProps = {
+  serviceKey?: ServiceKey
   variant?: ServiceHeroVariant
   breadcrumbLabel?: string
   eyebrow?: string
@@ -31,13 +54,19 @@ export type ServiceHeroProps = {
 
 function HeroBreadcrumb({
   label,
+  homeLabel,
+  servicesLabel,
+  ariaLabel,
   inverted = false,
 }: {
   label: string
+  homeLabel: string
+  servicesLabel: string
+  ariaLabel: string
   inverted?: boolean
 }) {
   return (
-    <nav aria-label="Breadcrumb">
+    <nav aria-label={ariaLabel}>
       <ol
         className={cn(
           'flex flex-wrap items-center gap-1.5 text-sm',
@@ -51,7 +80,7 @@ function HeroBreadcrumb({
               inverted ? 'hover:text-primary-foreground' : 'hover:text-primary'
             }
           >
-            Trang chủ
+            {homeLabel}
           </Link>
         </li>
         <ChevronRight className="size-3.5" aria-hidden="true" />
@@ -62,7 +91,7 @@ function HeroBreadcrumb({
               inverted ? 'hover:text-primary-foreground' : 'hover:text-primary'
             }
           >
-            Dịch vụ
+            {servicesLabel}
           </Link>
         </li>
         <ChevronRight className="size-3.5" aria-hidden="true" />
@@ -80,7 +109,13 @@ function HeroBreadcrumb({
   )
 }
 
-function HeroActions({ inverted = false }: { inverted?: boolean }) {
+function HeroActions({
+  ctaLabel,
+  inverted = false,
+}: {
+  ctaLabel: string
+  inverted?: boolean
+}) {
   return (
     <div className="flex flex-wrap gap-3">
       <a
@@ -92,7 +127,7 @@ function HeroActions({ inverted = false }: { inverted?: boolean }) {
             : 'bg-primary text-primary-foreground',
         )}
       >
-        Nhận báo giá
+        {ctaLabel}
         <ArrowRight className="size-4" aria-hidden="true" />
       </a>
       <a
@@ -273,6 +308,7 @@ function HeroMedia({
 }
 
 export function ServiceHero({
+  serviceKey = 'payroll',
   variant = 'style1',
   breadcrumbLabel = 'Quản lý & chi hộ tiền lương',
   eyebrow = 'Payroll Service',
@@ -288,29 +324,87 @@ export function ServiceHero({
   badgeEyebrow = 'Chu kỳ hằng tháng',
   badgeTitle = 'Lương chi trả đúng hạn',
 }: ServiceHeroProps) {
-  const mediaTitle = videoTitle ?? title
+  const { lang } = useLanguage()
+  const t = uiText[lang].serviceCommon
+
+  const enHeroMap = {
+    payroll: {
+      breadcrumbLabel: 'Payroll Management & Disbursement',
+      eyebrow: 'Payroll Service',
+      title: 'Payroll Management, Disbursement & HR Policy Administration',
+      description:
+        'A modern outsourcing standard in Vietnam: MPHR handles end-to-end payroll, social insurance, and PIT — helping your enterprise reduce HR overhead while keeping operations smooth, timely, and transparent.',
+      assurances: defaultAssurancesEn,
+      imageAlt:
+        'MPHR payroll specialist reviewing salary sheets on a computer screen',
+      badgeValue: '10th',
+      badgeUnit: 'Day',
+      badgeEyebrow: 'Monthly cycle',
+      badgeTitle: 'On-time salary payout',
+    },
+    staffing: staffingHeroEn,
+    recruitment: recruitmentHeroEn,
+    consulting: consultingHeroEn,
+    research: researchHeroEn,
+  }
+
+  const resolved =
+    lang === 'en'
+      ? {
+          breadcrumbLabel: enHeroMap[serviceKey].breadcrumbLabel,
+          eyebrow: enHeroMap[serviceKey].eyebrow,
+          title: enHeroMap[serviceKey].title,
+          description: enHeroMap[serviceKey].description,
+          assurances: enHeroMap[serviceKey].assurances,
+          imageAlt: enHeroMap[serviceKey].imageAlt,
+          badgeValue: enHeroMap[serviceKey].badgeValue,
+          badgeUnit: enHeroMap[serviceKey].badgeUnit,
+          badgeEyebrow: enHeroMap[serviceKey].badgeEyebrow,
+          badgeTitle: enHeroMap[serviceKey].badgeTitle,
+        }
+      : {
+          breadcrumbLabel,
+          eyebrow,
+          title,
+          description,
+          assurances,
+          imageAlt,
+          badgeValue,
+          badgeUnit,
+          badgeEyebrow,
+          badgeTitle,
+        }
+
+  const ctaLabel = lang === 'en' ? 'Get a Quote' : 'Nhận báo giá'
+  const mediaTitle = videoTitle ?? resolved.title
 
   if (variant === 'style2') {
     return (
       <section aria-labelledby="service-title" className="border-b border-border">
         <div className="bg-primary text-primary-foreground">
           <div className="mx-auto flex max-w-7xl flex-col gap-7 px-6 pt-7 pb-10 md:pb-12">
-            <HeroBreadcrumb label={breadcrumbLabel} inverted />
+            <HeroBreadcrumb
+              label={resolved.breadcrumbLabel}
+              homeLabel={t.home}
+              servicesLabel={t.services}
+              ariaLabel={t.breadcrumbAria}
+              inverted
+            />
 
             <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
               <div className="flex flex-col gap-5 lg:col-span-7">
                 <HeroCopy
-                  eyebrow={eyebrow}
-                  title={title}
-                  description={description}
+                  eyebrow={resolved.eyebrow}
+                  title={resolved.title}
+                  description={resolved.description}
                   inverted
                 />
-                <HeroActions inverted />
+                <HeroActions ctaLabel={ctaLabel} inverted />
               </div>
 
               <HeroMedia
                 image={image}
-                imageAlt={imageAlt}
+                imageAlt={resolved.imageAlt}
                 videoUrl={videoUrl}
                 videoTitle={mediaTitle}
                 inverted
@@ -322,14 +416,14 @@ export function ServiceHero({
         <div className="bg-secondary">
           <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-4 md:flex-row md:items-center md:justify-between">
             <BadgeChip
-              unit={badgeUnit}
-              value={badgeValue}
-              eyebrow={badgeEyebrow}
-              title={badgeTitle}
+              unit={resolved.badgeUnit}
+              value={resolved.badgeValue}
+              eyebrow={resolved.badgeEyebrow}
+              title={resolved.badgeTitle}
               tone="soft"
             />
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
-              {assurances.map((item) => (
+              {resolved.assurances.map((item) => (
                 <li
                   key={item}
                   className="flex items-center gap-2 text-sm text-foreground"
@@ -354,21 +448,26 @@ export function ServiceHero({
       className="border-b border-border bg-secondary"
     >
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 pt-7 pb-12 md:pb-14">
-        <HeroBreadcrumb label={breadcrumbLabel} />
+        <HeroBreadcrumb
+          label={resolved.breadcrumbLabel}
+          homeLabel={t.home}
+          servicesLabel={t.services}
+          ariaLabel={t.breadcrumbAria}
+        />
 
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="flex flex-col gap-5 lg:col-span-7">
             <HeroCopy
-              eyebrow={eyebrow}
-              title={title}
-              description={description}
+              eyebrow={resolved.eyebrow}
+              title={resolved.title}
+              description={resolved.description}
             />
-            <HeroActions />
+            <HeroActions ctaLabel={ctaLabel} />
           </div>
 
           <HeroMedia
             image={image}
-            imageAlt={imageAlt}
+            imageAlt={resolved.imageAlt}
             videoUrl={videoUrl}
             videoTitle={mediaTitle}
           />
@@ -377,16 +476,16 @@ export function ServiceHero({
         <div className="grid items-center gap-5 rounded-2xl border border-border bg-background p-4 md:p-5 lg:grid-cols-12">
           <div className="lg:col-span-4 lg:border-r lg:border-border lg:pr-5">
             <BadgeChip
-              unit={badgeUnit}
-              value={badgeValue}
-              eyebrow={badgeEyebrow}
-              title={badgeTitle}
+              unit={resolved.badgeUnit}
+              value={resolved.badgeValue}
+              eyebrow={resolved.badgeEyebrow}
+              title={resolved.badgeTitle}
               tone="navy"
             />
           </div>
 
           <ul className="grid gap-3 sm:grid-cols-3 lg:col-span-8">
-            {assurances.map((item) => (
+            {resolved.assurances.map((item) => (
               <li
                 key={item}
                 className="flex items-center gap-2 text-sm text-foreground"

@@ -1,7 +1,14 @@
-import { recruitmentAdvantages } from '@/lib/site-data'
+'use client'
+
+import { uiText, useSiteData } from '@/lib/i18n'
+import { useLanguage } from '@/lib/language-context'
 import { ContentHeading } from './content-heading'
 
 export function RecruitmentAdvantages() {
+  const { recruitmentAdvantages } = useSiteData()
+  const { lang } = useLanguage()
+  const t = uiText[lang].recruitmentSections
+
   return (
     <section
       id="tai-sao-chon"
@@ -10,9 +17,9 @@ export function RecruitmentAdvantages() {
     >
       <ContentHeading
         id="recruitment-advantages-title"
-        eyebrow="Lợi thế khác biệt"
-        title="Tại sao nên chọn dịch vụ tuyển dụng nhân sự trọn gói tại MPHR?"
-        description="Tiền thân là MP Telecom với 19 năm kinh nghiệm BPO, MPHR sở hữu đội ngũ chuyên viên tuyển dụng chuyên sâu và kho dữ liệu ứng viên đa ngành trên toàn quốc."
+        eyebrow={t.advantagesEyebrow}
+        title={t.advantagesTitle}
+        description={t.advantagesDescription}
       />
 
       <ul className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 xl:grid-cols-3">

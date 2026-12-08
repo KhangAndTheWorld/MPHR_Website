@@ -1,8 +1,15 @@
+'use client'
+
 import { Check } from 'lucide-react'
-import { consultingOverviewNote, consultingReasons } from '@/lib/site-data'
+import { uiText, useSiteData } from '@/lib/i18n'
+import { useLanguage } from '@/lib/language-context'
 import { ContentHeading } from './content-heading'
 
 export function ConsultingReasons() {
+  const { consultingOverviewNote, consultingReasons } = useSiteData()
+  const { lang } = useLanguage()
+  const t = uiText[lang].consultingSections
+
   return (
     <section
       id="ly-do-chon"
@@ -11,9 +18,9 @@ export function ConsultingReasons() {
     >
       <ContentHeading
         id="consulting-reasons-title"
-        eyebrow="Vì sao chọn MPHR"
-        title="Lý do nên sử dụng dịch vụ tư vấn giải pháp nhân sự của MPHR"
-        description="Lấy khách hàng làm trọng tâm, MPHR kết hợp kinh nghiệm đa ngành với sự am hiểu sâu sắc thị trường lao động Việt Nam để mang lại giải pháp thực tiễn và bền vững."
+        eyebrow={t.reasonsEyebrow}
+        title={t.reasonsTitle}
+        description={t.reasonsDescription}
       />
 
       <ul className="grid gap-3 sm:grid-cols-2">
@@ -32,7 +39,9 @@ export function ConsultingReasons() {
                 <Check className="size-3.5" aria-hidden="true" />
               </span>
               <span className="text-sm leading-relaxed text-card-foreground">
-                <span className="sr-only">Lý do {index + 1}: </span>
+                <span className="sr-only">
+                  {lang === 'en' ? `Reason ${index + 1}: ` : `Lý do ${index + 1}: `}
+                </span>
                 {reason}
               </span>
             </li>

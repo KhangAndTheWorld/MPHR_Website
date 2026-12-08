@@ -1,13 +1,14 @@
+'use client'
+
 import Image from 'next/image'
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
-
-const highlights = [
-  'Tuân thủ đầy đủ pháp luật lao động',
-  'Văn phòng tại Hà Nội & TP. Hồ Chí Minh',
-  'Thành viên của MP Group',
-]
+import { uiText } from '@/lib/i18n'
+import { useLanguage } from '@/lib/language-context'
 
 export function Hero() {
+  const { lang } = useLanguage()
+  const t = uiText[lang].hero
+
   return (
     <section
       id="gioi-thieu"
@@ -18,7 +19,7 @@ export function Hero() {
         <div className="flex flex-col gap-8 lg:col-span-6">
           <span className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-muted-foreground">
             <span className="size-1.5 rounded-full bg-brand" aria-hidden="true" />
-            Giải pháp nhân sự toàn diện cho doanh nghiệp
+            {t.badge}
           </span>
 
           <div className="flex flex-col gap-5">
@@ -26,13 +27,11 @@ export function Hero() {
               id="hero-title"
               className="text-4xl leading-tight font-bold tracking-tight text-balance text-primary md:text-5xl lg:text-6xl"
             >
-              Bứt phá nhân sự.{' '}
-              <span className="text-brand">Tập trung vào giá trị cốt lõi.</span>
+              {t.titleStart}{' '}
+              <span className="text-brand">{t.titleHighlight}</span>
             </h1>
             <p className="max-w-xl text-base leading-relaxed text-pretty text-muted-foreground md:text-lg">
-              MPHR đồng hành cùng doanh nghiệp từ tuyển dụng, quản lý đến vận
-              hành nguồn lực — giúp bộ máy linh hoạt hơn, chi phí tối ưu hơn để
-              bạn tập trung phát triển hoạt động kinh doanh chính.
+              {t.description}
             </p>
           </div>
 
@@ -41,19 +40,19 @@ export function Hero() {
               href="#lien-he"
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
             >
-              Nhận tư vấn miễn phí
+              {t.primaryCta}
               <ArrowRight className="size-4" aria-hidden="true" />
             </a>
             <a
               href="#dich-vu"
               className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-background px-6 py-3.5 text-sm font-semibold text-foreground transition-colors hover:border-primary"
             >
-              Khám phá dịch vụ
+              {t.secondaryCta}
             </a>
           </div>
 
           <ul className="flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:flex-wrap sm:gap-x-6">
-            {highlights.map((item) => (
+            {t.highlights.map((item) => (
               <li
                 key={item}
                 className="flex items-center gap-2 text-sm text-foreground"
@@ -71,7 +70,7 @@ export function Hero() {
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border shadow-xl">
             <Image
               src="/images/hero.png"
-              alt="Đội ngũ chuyên viên nhân sự MPHR làm việc tại văn phòng"
+              alt={t.imageAlt}
               fill
               priority
               sizes="(min-width: 1024px) 50vw, 100vw"
@@ -88,10 +87,10 @@ export function Hero() {
             </span>
             <span className="flex flex-col">
               <span className="text-xs font-medium text-brand">
-                Phần mềm mới
+                {t.cardTag}
               </span>
               <span className="text-sm font-semibold text-foreground">
-                Dùng thử miễn phí HRM360
+                {t.cardTitle}
               </span>
             </span>
             <ArrowUpRight

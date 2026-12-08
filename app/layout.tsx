@@ -2,6 +2,7 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Be_Vietnam_Pro } from 'next/font/google'
 import { ScrollToTop } from '@/components/site/scroll-to-top'
+import { LanguageProvider } from '@/lib/language-context'
 import './globals.css'
 
 const beVietnam = Be_Vietnam_Pro({
@@ -35,9 +36,11 @@ export default function RootLayout({
   return (
     <html lang="vi" className={`${beVietnam.variable} bg-background`}>
       <body className="font-sans antialiased">
-        <ScrollToTop />
-        {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        <LanguageProvider>
+          <ScrollToTop />
+          {children}
+          {process.env.NODE_ENV === 'production' && <Analytics />}
+        </LanguageProvider>
       </body>
     </html>
   )

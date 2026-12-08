@@ -23,7 +23,7 @@ export default function PayrollServicePage() {
     <>
       <SiteHeader />
       <main>
-        <ServiceHero {...payrollHero} variant="style1" />
+        <ServiceHero {...payrollHero} serviceKey="payroll" variant="style1" />
         <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 md:py-24 lg:grid-cols-12">
           <div className="flex flex-col gap-20 lg:col-span-8">
             <PayrollPackages />

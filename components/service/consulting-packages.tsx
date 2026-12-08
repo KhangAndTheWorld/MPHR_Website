@@ -1,8 +1,15 @@
+'use client'
+
 import { Check, Plus } from 'lucide-react'
-import { consultingPackages } from '@/lib/site-data'
+import { uiText, useSiteData } from '@/lib/i18n'
+import { useLanguage } from '@/lib/language-context'
 import { ContentHeading } from './content-heading'
 
 export function ConsultingPackages() {
+  const { consultingPackages } = useSiteData()
+  const { lang } = useLanguage()
+  const t = uiText[lang].consultingSections
+
   return (
     <section
       id="giai-phap"
@@ -11,9 +18,9 @@ export function ConsultingPackages() {
     >
       <ContentHeading
         id="consulting-packages-title"
-        eyebrow="Danh mục tư vấn"
-        title="Tư vấn giải pháp nhân sự tại MPHR gồm những dịch vụ nào?"
-        description="Bốn nhóm giải pháp tư vấn chuyên sâu giúp doanh nghiệp chuẩn hoá bộ máy, tuân thủ pháp luật và mở rộng vận hành hiệu quả."
+        eyebrow={t.packagesEyebrow}
+        title={t.packagesTitle}
+        description={t.packagesDescription}
       />
 
       <ul className="grid gap-4 sm:grid-cols-2">
@@ -60,12 +67,9 @@ export function ConsultingPackages() {
             <Plus className="size-5" aria-hidden="true" />
           </span>
           <div className="flex flex-col gap-1">
-            <h3 className="font-semibold text-primary">
-              Giải pháp tư vấn tuỳ chỉnh theo thực trạng doanh nghiệp
-            </h3>
+            <h3 className="font-semibold text-primary">{t.customTitle}</h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              MPHR khảo sát trực tiếp tổ chức của bạn để thiết kế lộ trình tư
-              vấn phù hợp quy mô, ngành nghề và ngân sách riêng.
+              {t.customDescription}
             </p>
           </div>
         </div>
@@ -73,7 +77,7 @@ export function ConsultingPackages() {
           href="#lien-he"
           className="shrink-0 rounded-lg bg-primary px-5 py-3 text-center text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
         >
-          Trao đổi nhu cầu
+          {t.customCta}
         </a>
       </div>
     </section>

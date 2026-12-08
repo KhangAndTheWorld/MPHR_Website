@@ -1,8 +1,15 @@
+'use client'
+
 import { Check } from 'lucide-react'
-import { staffingModel, staffingReasons } from '@/lib/site-data'
+import { uiText, useSiteData } from '@/lib/i18n'
+import { useLanguage } from '@/lib/language-context'
 import { ContentHeading } from './content-heading'
 
 export function StaffingOverview() {
+  const { staffingModel, staffingReasons } = useSiteData()
+  const { lang } = useLanguage()
+  const t = uiText[lang].staffingSections
+
   return (
     <section
       id="ly-do-su-dung"
@@ -11,9 +18,9 @@ export function StaffingOverview() {
     >
       <ContentHeading
         id="reasons-title"
-        eyebrow="Nhu cầu doanh nghiệp"
-        title="Khi nào doanh nghiệp nên sử dụng dịch vụ cho thuê nhân lực?"
-        description="Khi phát sinh thiếu hụt nhân sự tạm thời hoặc vắng mặt dài hạn, thuê ngoài nhân sự là giải pháp tối ưu năng suất, chi phí và thời gian cho những doanh nghiệp có các nhu cầu sau."
+        eyebrow={t.overviewEyebrow}
+        title={t.overviewTitle}
+        description={t.overviewDescription}
       />
 
       <ul className="grid gap-3 sm:grid-cols-2">
@@ -32,7 +39,9 @@ export function StaffingOverview() {
                 <Check className="size-3.5" aria-hidden="true" />
               </span>
               <span className="text-sm leading-relaxed text-card-foreground">
-                <span className="sr-only">Lý do {index + 1}: </span>
+                <span className="sr-only">
+                  {lang === 'en' ? `Reason ${index + 1}: ` : `Lý do ${index + 1}: `}
+                </span>
                 {reason}
               </span>
             </li>

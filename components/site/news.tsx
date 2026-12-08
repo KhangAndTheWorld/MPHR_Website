@@ -1,9 +1,16 @@
+'use client'
+
 import Image from 'next/image'
 import { ArrowRight } from 'lucide-react'
-import { articles } from '@/lib/site-data'
+import { uiText, useSiteData } from '@/lib/i18n'
+import { useLanguage } from '@/lib/language-context'
 import { SectionHeading } from './section-heading'
 
 export function News() {
+  const { articles } = useSiteData()
+  const { lang } = useLanguage()
+  const t = uiText[lang].news
+
   return (
     <section
       id="tin-tuc"
@@ -13,9 +20,9 @@ export function News() {
       <div className="mx-auto flex max-w-7xl flex-col gap-12 px-6">
         <SectionHeading
           id="news-title"
-          eyebrow="Tin tức & Blog nhân sự"
-          title="Góc nhìn chuyên gia về quản trị nhân sự"
-          description="Cập nhật xu hướng, kinh nghiệm thực tiễn và giải pháp công nghệ cho bộ phận nhân sự."
+          eyebrow={t.eyebrow}
+          title={t.title}
+          description={t.description}
         />
 
         <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -45,7 +52,7 @@ export function News() {
                     {article.excerpt}
                   </p>
                   <span className="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-semibold text-primary">
-                    Đọc tiếp
+                    {t.readMore}
                     <ArrowRight
                       className="size-4 transition-transform group-hover:translate-x-1"
                       aria-hidden="true"
@@ -61,7 +68,7 @@ export function News() {
           href="#tin-tuc"
           className="inline-flex w-fit items-center gap-2 self-center rounded-lg border border-border bg-background px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:border-primary"
         >
-          Xem tất cả bài viết
+          {t.viewAll}
           <ArrowRight className="size-4" aria-hidden="true" />
         </a>
       </div>

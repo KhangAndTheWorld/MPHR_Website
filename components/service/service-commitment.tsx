@@ -1,4 +1,7 @@
+'use client'
+
 import { ArrowRight, FileCheck2, Phone } from 'lucide-react'
+import { useLanguage } from '@/lib/language-context'
 import { contact } from '@/lib/site-data'
 import { ContentHeading } from './content-heading'
 
@@ -9,6 +12,14 @@ export type ServiceCommitmentProps = {
   resourceTitle: string
   resourceDescription: string
   resourceCta: string
+  en?: {
+    eyebrow: string
+    title: string
+    description: string
+    resourceTitle: string
+    resourceDescription: string
+    resourceCta: string
+  }
 }
 
 export function ServiceCommitment({
@@ -18,7 +29,21 @@ export function ServiceCommitment({
   resourceTitle,
   resourceDescription,
   resourceCta,
+  en,
 }: ServiceCommitmentProps) {
+  const { lang } = useLanguage()
+  const copy =
+    lang === 'en' && en
+      ? en
+      : {
+          eyebrow,
+          title,
+          description,
+          resourceTitle,
+          resourceDescription,
+          resourceCta,
+        }
+
   return (
     <section
       id="cam-ket"
@@ -27,9 +52,9 @@ export function ServiceCommitment({
     >
       <ContentHeading
         id="commitment-title"
-        eyebrow={eyebrow}
-        title={title}
-        description={description}
+        eyebrow={copy.eyebrow}
+        title={copy.title}
+        description={copy.description}
       />
 
       <div className="flex flex-col gap-6 rounded-2xl border border-border bg-card p-6 md:flex-row md:items-center md:justify-between md:p-8">
@@ -39,10 +64,10 @@ export function ServiceCommitment({
           </span>
           <div className="flex flex-col gap-1.5">
             <h3 className="text-lg font-semibold text-card-foreground">
-              {resourceTitle}
+              {copy.resourceTitle}
             </h3>
             <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
-              {resourceDescription}
+              {copy.resourceDescription}
             </p>
           </div>
         </div>
@@ -52,7 +77,7 @@ export function ServiceCommitment({
             href="#lien-he"
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
           >
-            {resourceCta}
+            {copy.resourceCta}
             <ArrowRight className="size-4" aria-hidden="true" />
           </a>
           <a

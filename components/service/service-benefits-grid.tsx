@@ -1,3 +1,7 @@
+'use client'
+
+import { useSiteData } from '@/lib/i18n'
+import { useLanguage } from '@/lib/language-context'
 import type { StaffingAdvantage } from '@/lib/site-data'
 import { cn } from '@/lib/utils'
 import { ContentHeading } from './content-heading'
@@ -8,8 +12,15 @@ export type ServiceBenefitsGridProps = {
   eyebrow: string
   title: string
   description: string
-  items: StaffingAdvantage[]
+  datasetKey?: 'research'
+  items?: StaffingAdvantage[]
   columns?: 2 | 3
+  en?: {
+    eyebrow: string
+    title: string
+    description: string
+    items?: StaffingAdvantage[]
+  }
 }
 
 export function ServiceBenefitsGrid({
@@ -18,16 +29,30 @@ export function ServiceBenefitsGrid({
   eyebrow,
   title,
   description,
+  datasetKey,
   items,
   columns = 3,
+  en,
 }: ServiceBenefitsGridProps) {
+  const { lang } = useLanguage()
+  const { researchBenefits } = useSiteData()
+  const resolvedItems =
+    datasetKey === 'research'
+      ? researchBenefits
+      : (lang === 'en' && en?.items ? en.items : items) ?? []
+
+  const copy =
+    lang === 'en' && en
+      ? { ...en, items: resolvedItems }
+      : { eyebrow, title, description, items: resolvedItems }
+
   return (
     <section id={id} aria-labelledby={titleId} className="flex flex-col gap-8">
       <ContentHeading
         id={titleId}
-        eyebrow={eyebrow}
-        title={title}
-        description={description}
+        eyebrow={copy.eyebrow}
+        title={copy.title}
+        description={copy.description}
       />
 
       <ul
@@ -36,7 +61,7 @@ export function ServiceBenefitsGrid({
           columns === 3 && 'xl:grid-cols-3',
         )}
       >
-        {items.map((item) => {
+        {copy.items.map((item) => {
           const Icon = item.icon
           return (
             <li key={item.title} className="flex flex-col gap-4 bg-card p-6">

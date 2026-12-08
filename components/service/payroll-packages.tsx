@@ -1,8 +1,15 @@
+'use client'
+
 import { Check, Plus } from 'lucide-react'
-import { payrollPackages } from '@/lib/payroll-data'
+import { uiText, usePayrollData } from '@/lib/i18n'
+import { useLanguage } from '@/lib/language-context'
 import { ContentHeading } from './content-heading'
 
 export function PayrollPackages() {
+  const { payrollPackages } = usePayrollData()
+  const { lang } = useLanguage()
+  const t = uiText[lang].payrollSections
+
   return (
     <section
       id="goi-dich-vu"
@@ -11,9 +18,9 @@ export function PayrollPackages() {
     >
       <ContentHeading
         id="packages-title"
-        eyebrow="Gói dịch vụ"
-        title="Các gói dịch vụ quản lý & chi hộ tiền lương"
-        description="Lựa chọn từng hạng mục riêng lẻ hoặc kết hợp thành gói trọn bộ — phạm vi công việc được thiết kế theo đúng quy mô và nhu cầu của doanh nghiệp."
+        eyebrow={t.packagesEyebrow}
+        title={t.packagesTitle}
+        description={t.packagesDescription}
       />
 
       <ul className="grid gap-4 sm:grid-cols-2">
@@ -57,10 +64,9 @@ export function PayrollPackages() {
             <Plus className="size-5" aria-hidden="true" />
           </span>
           <div className="flex flex-col gap-1">
-            <h3 className="font-semibold text-primary">Gói tuỳ chỉnh</h3>
+            <h3 className="font-semibold text-primary">{t.customTitle}</h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              MPHR còn cung cấp các gói dịch vụ nhân sự khác theo nhu cầu riêng
-              của từng khách hàng.
+              {t.customDescription}
             </p>
           </div>
         </div>
@@ -68,7 +74,7 @@ export function PayrollPackages() {
           href="#lien-he"
           className="shrink-0 rounded-lg bg-primary px-5 py-3 text-center text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
         >
-          Trao đổi nhu cầu
+          {t.customCta}
         </a>
       </div>
     </section>

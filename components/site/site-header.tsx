@@ -3,18 +3,78 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, ChevronDown, Mail, Menu, Phone, X } from 'lucide-react'
-import {
-  aboutMenu,
-  contact,
-  navItems,
-  serviceMenu,
-  socials,
-  type MenuLink,
-} from '@/lib/site-data'
+import { uiText, useSiteData } from '@/lib/i18n'
+import { useLanguage } from '@/lib/language-context'
+import type { MenuLink } from '@/lib/site-data'
 import { cn } from '@/lib/utils'
 import { Logo } from './logo'
 
+function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
+  const { lang, setLang } = useLanguage()
+  const t = uiText[lang].header
+
+  return (
+    <div
+      className={cn(
+        'flex items-center',
+        compact
+          ? 'rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs'
+          : 'gap-2',
+      )}
+      role="group"
+      aria-label={t.langLabel}
+    >
+      <button
+        type="button"
+        onClick={() => setLang('vi')}
+        aria-pressed={lang === 'vi'}
+        className={cn(
+          'cursor-pointer transition-opacity',
+          compact ? 'px-1' : '',
+          lang === 'vi'
+            ? compact
+              ? 'font-bold text-brand'
+              : 'font-semibold opacity-100'
+            : compact
+              ? 'font-medium text-muted-foreground hover:text-foreground'
+              : 'opacity-70 hover:opacity-100',
+        )}
+        lang="vi"
+      >
+        VI
+      </button>
+      <span
+        className={cn('opacity-40', compact ? 'px-0.5 text-muted-foreground' : '')}
+        aria-hidden="true"
+      >
+        /
+      </span>
+      <button
+        type="button"
+        onClick={() => setLang('en')}
+        aria-pressed={lang === 'en'}
+        className={cn(
+          'cursor-pointer transition-opacity',
+          compact ? 'px-1' : '',
+          lang === 'en'
+            ? compact
+              ? 'font-bold text-brand'
+              : 'font-semibold opacity-100'
+            : compact
+              ? 'font-medium text-muted-foreground hover:text-foreground'
+              : 'opacity-70 hover:opacity-100',
+        )}
+        lang="en"
+      >
+        EN
+      </button>
+    </div>
+  )
+}
+
 function TopBar() {
+  const { contact, socials } = useSiteData()
+
   return (
     <div className="hidden bg-primary text-primary-foreground md:block">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2 text-xs">
@@ -47,17 +107,7 @@ function TopBar() {
             </a>
           ))}
           <span className="h-3 w-px bg-primary-foreground/30" aria-hidden="true" />
-          <div className="flex items-center gap-2" aria-label="Ngôn ngữ">
-            <span className="font-semibold" aria-current="true">
-              VI
-            </span>
-            <span className="opacity-40" aria-hidden="true">
-              /
-            </span>
-            <span className="opacity-70" lang="en">
-              EN
-            </span>
-          </div>
+          <LanguageSwitcher />
         </div>
       </div>
     </div>
@@ -89,11 +139,12 @@ function MenuItem({ item }: { item: MenuLink }) {
 }
 
 function AboutPanel() {
+  const { aboutMenu } = useSiteData()
   return (
     <div className="w-96 rounded-2xl border border-border bg-popover p-2 shadow-xl">
       <ul className="flex flex-col">
         {aboutMenu.map((item) => (
-          <MenuItem key={item.label} item={item} />
+          <MenuItem key={item.href + item.label} item={item} />
         ))}
       </ul>
     </div>
@@ -101,28 +152,32 @@ function AboutPanel() {
 }
 
 function ServicesPanel() {
+  const { contact, serviceMenu } = useSiteData()
+  const { lang } = useLanguage()
+  const t = uiText[lang].header
+
   return (
     <div className="w-[42rem] overflow-hidden rounded-2xl border border-border bg-popover shadow-xl">
       <ul className="grid grid-cols-2 gap-1 p-2">
         {serviceMenu.map((item) => (
-          <MenuItem key={item.label} item={item} />
+          <MenuItem key={item.href + item.label} item={item} />
         ))}
       </ul>
       <div className="flex items-center justify-between border-t border-border bg-secondary px-5 py-3.5">
         <p className="text-xs text-muted-foreground">
-          Chưa chắc dịch vụ nào phù hợp?{' '}
+          {t.unsureService}{' '}
           <a
             href={contact.hotlineHref}
             className="font-semibold text-primary hover:text-brand"
           >
-            Gọi {contact.hotline}
+            {t.callPrefix} {contact.hotline}
           </a>
         </p>
         <Link
           href="/#dich-vu"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-brand"
         >
-          Tất cả dịch vụ
+          {t.allServices}
           <ArrowRight className="size-3.5" aria-hidden="true" />
         </Link>
       </div>
@@ -134,7 +189,7 @@ function MobileSubmenu({ items }: { items: MenuLink[] }) {
   return (
     <ul className="flex flex-col gap-1 pb-3 pl-3">
       {items.map((child) => (
-        <li key={child.label}>
+        <li key={child.href + child.label}>
           <Link
             href={child.href}
             className="block rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground"
@@ -150,6 +205,9 @@ function MobileSubmenu({ items }: { items: MenuLink[] }) {
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
   const [expanded, setExpanded] = useState<string | null>(null)
+  const { aboutMenu, contact, navItems, serviceMenu } = useSiteData()
+  const { lang } = useLanguage()
+  const t = uiText[lang].header
 
   return (
     <header className="sticky top-0 z-50">
@@ -158,7 +216,7 @@ export function SiteHeader() {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 md:h-20">
           <Logo priority />
 
-          <nav aria-label="Điều hướng chính" className="hidden lg:block">
+          <nav aria-label={t.mainNavLabel} className="hidden lg:block">
             <ul className="flex items-center gap-1">
               {navItems.map((item) => (
                 <li key={item.label} className="group relative">
@@ -193,18 +251,21 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-3">
+            <div className="md:hidden">
+              <LanguageSwitcher compact />
+            </div>
             <Link
               href="#lien-he"
               className="hidden rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-brand-foreground transition-opacity hover:opacity-90 sm:inline-flex"
             >
-              Liên hệ tư vấn
+              {t.contactCta}
             </Link>
             <button
               type="button"
               className="flex size-10 items-center justify-center rounded-lg border border-border text-foreground lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
-              aria-label={open ? 'Đóng menu' : 'Mở menu'}
+              aria-label={open ? t.closeMenu : t.openMenu}
               onClick={() => setOpen((v) => !v)}
             >
               {open ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -215,7 +276,7 @@ export function SiteHeader() {
         {open && (
           <nav
             id="mobile-menu"
-            aria-label="Điều hướng di động"
+            aria-label={t.mobileNavLabel}
             className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-background lg:hidden"
           >
             <ul
@@ -271,7 +332,7 @@ export function SiteHeader() {
                   href="#lien-he"
                   className="block py-3 text-base font-medium text-foreground"
                 >
-                  Liên hệ
+                  {t.mobileContact}
                 </Link>
               </li>
               <li className="pt-4">
@@ -280,7 +341,7 @@ export function SiteHeader() {
                   className="flex items-center justify-center gap-2 rounded-lg bg-brand py-3 text-sm font-semibold text-brand-foreground"
                 >
                   <Phone className="size-4" aria-hidden="true" />
-                  Gọi {contact.hotline}
+                  {t.callPrefix} {contact.hotline}
                 </a>
               </li>
             </ul>

@@ -1,7 +1,14 @@
-import { reasons } from '@/lib/site-data'
+'use client'
+
+import { uiText, useSiteData } from '@/lib/i18n'
+import { useLanguage } from '@/lib/language-context'
 import { SectionHeading } from './section-heading'
 
 export function WhyUs() {
+  const { reasons } = useSiteData()
+  const { lang } = useLanguage()
+  const t = uiText[lang].whyUs
+
   return (
     <section
       id="vi-sao-chon"
@@ -11,9 +18,9 @@ export function WhyUs() {
       <div className="mx-auto flex max-w-7xl flex-col gap-14 px-6">
         <SectionHeading
           id="why-title"
-          eyebrow="Vì sao chọn MPHR"
-          title="Đối tác nhân sự đáng tin cậy của doanh nghiệp"
-          description="Là thành viên của MP Group — đơn vị hàng đầu Việt Nam về Contact Center, BPO và ITO — MPHR kế thừa năng lực vận hành quy mô lớn."
+          eyebrow={t.eyebrow}
+          title={t.title}
+          description={t.description}
           inverted
         />
 

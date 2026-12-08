@@ -1,7 +1,14 @@
-import { payrollAudiences } from '@/lib/payroll-data'
+'use client'
+
+import { uiText, usePayrollData } from '@/lib/i18n'
+import { useLanguage } from '@/lib/language-context'
 import { ContentHeading } from './content-heading'
 
 export function PayrollAudience() {
+  const { payrollAudiences } = usePayrollData()
+  const { lang } = useLanguage()
+  const t = uiText[lang].payrollSections
+
   return (
     <section
       id="doi-tuong"
@@ -10,9 +17,9 @@ export function PayrollAudience() {
     >
       <ContentHeading
         id="audience-title"
-        eyebrow="Đối tượng phù hợp"
-        title="Doanh nghiệp nào nên sử dụng dịch vụ Payroll?"
-        description="Giải pháp thông minh cho mọi doanh nghiệp — đặc biệt hiệu quả với những mô hình sau."
+        eyebrow={t.audienceEyebrow}
+        title={t.audienceTitle}
+        description={t.audienceDescription}
       />
 
       <ul className="grid gap-4 sm:grid-cols-2">

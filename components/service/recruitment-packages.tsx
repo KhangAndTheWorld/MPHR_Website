@@ -1,8 +1,15 @@
+'use client'
+
 import { Check, Plus } from 'lucide-react'
-import { recruitmentPackages } from '@/lib/site-data'
+import { uiText, useSiteData } from '@/lib/i18n'
+import { useLanguage } from '@/lib/language-context'
 import { ContentHeading } from './content-heading'
 
 export function RecruitmentPackages() {
+  const { recruitmentPackages } = useSiteData()
+  const { lang } = useLanguage()
+  const t = uiText[lang].recruitmentSections
+
   return (
     <section
       id="goi-dich-vu"
@@ -11,9 +18,9 @@ export function RecruitmentPackages() {
     >
       <ContentHeading
         id="recruitment-packages-title"
-        eyebrow="Giải pháp cung ứng"
-        title="Các dịch vụ tuyển dụng nhân sự tại MPHR"
-        description="Hệ sinh thái dịch vụ tuyển dụng đa dạng từ lao động phổ thông, nhân sự trung – cao cấp đến thuê ngoài trọn quy trình (RPO), cam kết đúng thời hạn và tuân thủ pháp luật."
+        eyebrow={t.packagesEyebrow}
+        title={t.packagesTitle}
+        description={t.packagesDescription}
       />
 
       <ul className="grid gap-4 sm:grid-cols-2">
@@ -60,13 +67,9 @@ export function RecruitmentPackages() {
             <Plus className="size-5" aria-hidden="true" />
           </span>
           <div className="flex flex-col gap-1">
-            <h3 className="font-semibold text-primary">
-              Gói tuyển dụng thiết kế theo nhu cầu
-            </h3>
+            <h3 className="font-semibold text-primary">{t.customTitle}</h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Cần triển khai chiến dịch tuyển dụng số lượng lớn hoặc tìm kiếm
-              nhân sự cấp cao? MPHR xây dựng phương án riêng theo ngân sách và
-              tiến độ của bạn.
+              {t.customDescription}
             </p>
           </div>
         </div>
@@ -74,7 +77,7 @@ export function RecruitmentPackages() {
           href="#lien-he"
           className="shrink-0 rounded-lg bg-primary px-5 py-3 text-center text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
         >
-          Nhận báo giá
+          {t.customCta}
         </a>
       </div>
     </section>

@@ -1,7 +1,14 @@
+'use client'
+
 import { ArrowRight, Mail, Phone } from 'lucide-react'
-import { contact } from '@/lib/site-data'
+import { uiText, useSiteData } from '@/lib/i18n'
+import { useLanguage } from '@/lib/language-context'
 
 export function ContactCta() {
+  const { contact } = useSiteData()
+  const { lang } = useLanguage()
+  const t = uiText[lang].contactCta
+
   return (
     <section
       id="lien-he"
@@ -15,20 +22,19 @@ export function ContactCta() {
               id="cta-title"
               className="text-3xl leading-tight font-bold tracking-tight text-balance text-primary md:text-4xl"
             >
-              Sẵn sàng tối ưu nguồn lực cho doanh nghiệp của bạn?
+              {t.title}
             </h2>
             <p className="text-base leading-relaxed text-pretty text-muted-foreground">
-              Chia sẻ nhu cầu của bạn — chuyên gia MPHR sẽ liên hệ trong vòng
-              24 giờ làm việc để đề xuất giải pháp phù hợp.
+              {t.description}
             </p>
           </div>
 
           <div className="flex flex-col gap-4 lg:min-w-80">
             <a
-              href={`mailto:${contact.email}?subject=Yêu cầu tư vấn dịch vụ nhân sự`}
+              href={`mailto:${contact.email}?subject=${encodeURIComponent(t.emailSubject)}`}
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-4 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
             >
-              Gửi yêu cầu tư vấn
+              {t.button}
               <ArrowRight className="size-4" aria-hidden="true" />
             </a>
             <div className="flex flex-col gap-3 rounded-xl bg-background p-5">

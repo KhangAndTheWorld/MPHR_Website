@@ -1,3 +1,6 @@
+'use client'
+
+import { useLanguage } from '@/lib/language-context'
 import type { RecruitmentStep } from '@/lib/site-data'
 import { cn } from '@/lib/utils'
 import { ContentHeading } from './content-heading'
@@ -9,6 +12,12 @@ export type ServiceTimelineProps = {
   title: string
   description: string
   steps: RecruitmentStep[]
+  en?: {
+    eyebrow: string
+    title: string
+    description: string
+    steps: RecruitmentStep[]
+  }
 }
 
 export function ServiceTimeline({
@@ -18,19 +27,26 @@ export function ServiceTimeline({
   title,
   description,
   steps,
+  en,
 }: ServiceTimelineProps) {
+  const { lang } = useLanguage()
+  const copy =
+    lang === 'en' && en
+      ? en
+      : { eyebrow, title, description, steps }
+
   return (
     <section id={id} aria-labelledby={titleId} className="flex flex-col gap-8">
       <ContentHeading
         id={titleId}
-        eyebrow={eyebrow}
-        title={title}
-        description={description}
+        eyebrow={copy.eyebrow}
+        title={copy.title}
+        description={copy.description}
       />
 
       <ol className="flex flex-col">
-        {steps.map((step, index) => {
-          const isLast = index === steps.length - 1
+        {copy.steps.map((step, index) => {
+          const isLast = index === copy.steps.length - 1
           return (
             <li key={step.title} className="flex gap-5">
               <div className="flex flex-col items-center">
@@ -49,7 +65,9 @@ export function ServiceTimeline({
               >
                 <div className="flex flex-wrap items-center gap-2.5">
                   <h3 className="font-semibold text-primary">
-                    <span className="sr-only">Bước {index + 1}: </span>
+                    <span className="sr-only">
+                      {lang === 'en' ? `Step ${index + 1}: ` : `Bước ${index + 1}: `}
+                    </span>
                     {step.title}
                   </h3>
                   {step.badge && (
