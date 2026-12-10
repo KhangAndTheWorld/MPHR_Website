@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { uiText, useSiteData } from '@/lib/i18n'
 import { useLanguage } from '@/lib/language-context'
@@ -28,8 +29,8 @@ export function News() {
         <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {articles.map((article) => (
             <li key={article.title}>
-              <a
-                href="#tin-tuc"
+              <Link
+                href="/blog-nhan-su"
                 className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-shadow hover:shadow-lg"
               >
                 <div className="relative aspect-[16/10] overflow-hidden">
@@ -59,18 +60,18 @@ export function News() {
                     />
                   </span>
                 </div>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
 
-        <a
-          href="#tin-tuc"
+        <Link
+          href="/tin-tuc"
           className="inline-flex w-fit items-center gap-2 self-center rounded-lg border border-border bg-background px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:border-primary"
         >
           {t.viewAll}
           <ArrowRight className="size-4" aria-hidden="true" />
-        </a>
+        </Link>
       </div>
     </section>
   )

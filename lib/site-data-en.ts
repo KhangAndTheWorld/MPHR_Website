@@ -125,12 +125,16 @@ export const servicesEn: Service[] = [
   },
 ]
 
+export const sidebarServicesEn: { label: string; href: string }[] = servicesEn
+  .filter((s) => !s.featured)
+  .map((s) => ({ label: s.title, href: s.href }))
+
 export const aboutMenuEn: MenuLink[] = [
   {
     icon: Building2,
     label: 'About MPHR',
     summary: 'Member of MP Group, comprehensive HR partner',
-    href: '/#gioi-thieu',
+    href: '/gioi-thieu',
   },
   {
     icon: BadgeCheck,
@@ -209,11 +213,11 @@ export const serviceMenuEn: MenuLink[] = servicesEn.map((s) => ({
 }))
 
 export const navItemsEn: NavItem[] = [
-  { label: 'About', href: '/#gioi-thieu', menu: 'about' },
+  { label: 'About', href: '/gioi-thieu', menu: 'about' },
   { label: 'Services', href: '/#dich-vu', menu: 'services' },
-  { label: 'Careers', href: '/#tuyen-dung' },
-  { label: 'HR Blog', href: '/#tin-tuc' },
-  { label: 'News', href: '/#tin-tuc' },
+  { label: 'Careers', href: '/tuyen-dung' },
+  { label: 'HR Blog', href: '/blog-nhan-su' },
+  { label: 'News', href: '/tin-tuc' },
 ]
 
 export const staffingTocEn: TocItem[] = [

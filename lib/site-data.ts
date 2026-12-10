@@ -133,6 +133,15 @@ export const services: Service[] = [
   },
 ]
 
+export type SidebarServiceLink = {
+  label: string
+  href: string
+}
+
+export const sidebarServices: SidebarServiceLink[] = services
+  .filter((s) => !s.featured)
+  .map((s) => ({ label: s.title, href: s.href }))
+
 export type MenuLink = {
   icon: LucideIcon
   label: string
@@ -145,7 +154,7 @@ export const aboutMenu: MenuLink[] = [
     icon: Building2,
     label: 'Giới thiệu về MPHR',
     summary: 'Thành viên MP Group, đối tác nhân sự toàn diện',
-    href: '/#gioi-thieu',
+    href: '/gioi-thieu',
   },
   {
     icon: BadgeCheck,
@@ -282,11 +291,11 @@ export type NavItem = {
 }
 
 export const navItems: NavItem[] = [
-  { label: 'Giới thiệu', href: '/#gioi-thieu', menu: 'about' },
+  { label: 'Giới thiệu', href: '/gioi-thieu', menu: 'about' },
   { label: 'Dịch vụ', href: '/#dich-vu', menu: 'services' },
-  { label: 'Tuyển dụng', href: '/#tuyen-dung' },
-  { label: 'Blog nhân sự', href: '/#tin-tuc' },
-  { label: 'Tin tức', href: '/#tin-tuc' },
+  { label: 'Tuyển dụng', href: '/tuyen-dung' },
+  { label: 'Blog nhân sự', href: '/blog-nhan-su' },
+  { label: 'Tin tức', href: '/tin-tuc' },
 ]
 
 export type TocItem = {

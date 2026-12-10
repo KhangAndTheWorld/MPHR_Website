@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { uiText } from '@/lib/i18n'
 import { useLanguage } from '@/lib/language-context'
@@ -43,13 +44,13 @@ export function Careers() {
             {t.p2}
           </p>
           <div className="flex flex-col gap-3 pt-2 sm:flex-row">
-            <a
-              href="#lien-he"
+            <Link
+              href="/tuyen-dung"
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3.5 text-sm font-semibold text-brand-foreground transition-opacity hover:opacity-90"
             >
               {t.findJob}
               <ArrowRight className="size-4" aria-hidden="true" />
-            </a>
+            </Link>
             <a
               href="#lien-he"
               className="inline-flex items-center justify-center rounded-lg border border-border px-6 py-3.5 text-sm font-semibold text-foreground transition-colors hover:border-primary"
