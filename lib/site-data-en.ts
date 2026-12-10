@@ -140,13 +140,13 @@ export const aboutMenuEn: MenuLink[] = [
     icon: BadgeCheck,
     label: 'Why Choose MPHR',
     summary: 'Experienced specialists, full legal compliance',
-    href: '/#vi-sao-chon',
+    href: '/ly-do-chon-mphr',
   },
   {
     icon: Handshake,
     label: 'Clients & Partners',
     summary: 'Leading enterprises and corporations trusting us',
-    href: '/#khach-hang',
+    href: '/khach-hang',
   },
 ]
 

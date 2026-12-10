@@ -285,8 +285,8 @@ export const uiText: Record<
       memberOf: 'Thành viên của',
       aboutLinks: [
         { label: 'Giới thiệu', href: '/gioi-thieu' },
-        { label: 'Lý do chọn MPHR', href: '/#vi-sao-chon' },
-        { label: 'Khách hàng', href: '/#khach-hang' },
+        { label: 'Lý do chọn MPHR', href: '/ly-do-chon-mphr' },
+        { label: 'Khách hàng', href: '/khach-hang' },
         { label: 'Tuyển dụng', href: '/tuyen-dung' },
         { label: 'Blog nhân sự', href: '/blog-nhan-su' },
         { label: 'Liên hệ', href: '#lien-he' },
@@ -535,8 +535,8 @@ export const uiText: Record<
       memberOf: 'A member of',
       aboutLinks: [
         { label: 'About MPHR', href: '/gioi-thieu' },
-        { label: 'Why Choose MPHR', href: '/#vi-sao-chon' },
-        { label: 'Clients', href: '/#khach-hang' },
+        { label: 'Why Choose MPHR', href: '/ly-do-chon-mphr' },
+        { label: 'Clients', href: '/khach-hang' },
         { label: 'Careers', href: '/tuyen-dung' },
         { label: 'HR Blog', href: '/blog-nhan-su' },
         { label: 'Contact', href: '#lien-he' },

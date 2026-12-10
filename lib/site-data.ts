@@ -160,13 +160,13 @@ export const aboutMenu: MenuLink[] = [
     icon: BadgeCheck,
     label: 'Lý do chọn MPHR',
     summary: 'Chuyên gia giàu kinh nghiệm, tuân thủ pháp luật',
-    href: '/#vi-sao-chon',
+    href: '/ly-do-chon-mphr',
   },
   {
     icon: Handshake,
     label: 'Khách hàng & đối tác',
     summary: 'Các doanh nghiệp, tập đoàn tin tưởng đồng hành',
-    href: '/#khach-hang',
+    href: '/khach-hang',
   },
 ]
 
